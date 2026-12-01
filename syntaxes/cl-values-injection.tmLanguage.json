@@ -1,0 +1,15 @@
+{
+  "scopeName": "rdi.cl.values.injection",
+  "comment": "Low priority (R:): only scopes what the CL grammar leaves unscoped (plain values and parentheses).",
+  "injectionSelector": "R:source.cl - comment - string",
+  "patterns": [
+    {
+      "name": "punctuation.paren.rdi.cl",
+      "match": "[()]"
+    },
+    {
+      "name": "meta.value.rdi.cl",
+      "match": "[A-Za-z0-9_@#$./]+"
+    }
+  ]
+}

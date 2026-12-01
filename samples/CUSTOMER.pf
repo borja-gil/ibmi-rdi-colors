@@ -1,0 +1,13 @@
+     A*****************************************************************
+     A* CUSTOMER - Customer master file
+     A*****************************************************************
+     A                                      UNIQUE
+     A          R CUSTREC
+     A            CUSID         10S 0       TEXT('Customer id')
+     A            CUSNAM        30A         TEXT('Customer name')
+     A            CUSCTY        25A         TEXT('City')
+     A            CUSZIP         5S 0       TEXT('Postal code')
+     A            CUSBAL         9P 2       TEXT('Balance')
+     A                                      EDTCDE(K)
+     A            CUSSTS         1A         TEXT('Status')
+     A          K CUSID

@@ -1,0 +1,19 @@
+/* ----------------------------------------------------------------- */
+/* CUSTJOB - Submit the customer report                              */
+/* ----------------------------------------------------------------- */
+             PGM        PARM(&CUSID)
+             DCL        VAR(&CUSID) TYPE(*CHAR) LEN(10)
+             DCL        VAR(&MODE) TYPE(*CHAR) LEN(1)
+
+             RTVJOBA    TYPE(&MODE)
+             IF         COND(&MODE = '0') THEN(GOTO CMDLBL(RUN))
+             IF         COND(%SST(*LDA 1 3) *EQ '001') THEN(DO)
+                CHGVAR     VAR(&CUSID) VALUE('0000000001')
+             ENDDO
+
+             SBMJOB     CMD(CALL PGM(CUSTRPT) PARM(&CUSID)) JOB(CUSTRPT)
+             RETURN
+
+ RUN:        CALL       PGM(CUSTRPT) PARM(&CUSID)
+             MONMSG     MSGID(CPF0000)
+             ENDPGM

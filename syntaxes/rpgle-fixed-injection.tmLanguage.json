@@ -1,0 +1,72 @@
+{
+  "scopeName": "rdi.rpgle.fixed.injection",
+  "comment": "Fixed-format C specifications, column by column, to colour them like RDi. High priority (L:): the rules start at the same column as the RPGLE grammar rules and replace them.",
+  "injectionSelector": "L:rpgle.fixed.c - comment - string - meta.fixed.extfactor2.rdi",
+  "patterns": [
+    {
+      "comment": "Control opcode with extended factor 2 (positions 26-80): IF, DOW, WHEN, CALLP... The opcode in green and the rest of the line in white.",
+      "name": "meta.fixed.extfactor2.rdi",
+      "begin": "(?i)(?<=^.{25})(ON-ERROR|FOR-EACH|WHEN-IN|WHEN-IS|RETURN|CALLP|ELSEIF|WHEN(?=\\s{2})|IF(?=\\s{2})|DOW(?=\\s{2})|DOU(?=\\s{2})|FOR)(\\(\\s*[ADEHMNPRTZC]{1,5}\\s*\\))?(?![A-Za-z\\-])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.flow.rdi.rpgle"
+        },
+        "2": {
+          "name": "constant.language.rpgle.fixed.c.extender"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "source.rpgle#strings"
+        }
+      ]
+    },
+    {
+      "comment": "Other opcodes with extended factor 2 (EVAL, EVALR...) and continuation lines without opcode. The opcode in cyan and the rest in white.",
+      "name": "meta.fixed.extfactor2.rdi",
+      "begin": "(?i)(?<=^.{25})(DATA-INTO|DATA-GEN|XML-INTO|XML-SAX|EVAL-CORR|EVALR|EVAL|\\s{10})(\\(\\s*[ADEHMNPRTZC]{1,5}\\s*\\))?(?![A-Za-z\\-])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.rpgle.fixed.c.operation"
+        },
+        "2": {
+          "name": "constant.language.rpgle.fixed.c.extender"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "source.rpgle#strings"
+        }
+      ]
+    },
+    {
+      "comment": "Control opcodes with separate factors (IFEQ, ORGT, CALL, ELSE, END...), in green.",
+      "match": "(?i)(?<=^.{25})((?:IF|OR|AND|DOW|DOU|WHEN|WH|CAS|CAB)(?:GT|LT|EQ|NE|GE|LE)|CAS(?=\\s{2})|CAB(?=\\s{2})|CALLB|CALL|BEGSR|DO|ELSE|ENDCS|ENDDO|ENDFOR|ENDIF|ENDMON|ENDSL|ENDSR|END|EXSR|GOTO|ITER|LEAVESR|LEAVE|MONITOR|OTHER|SELECT|ON-EXIT|ON-EXCP)(\\(\\s*[ADEHMNPRTZC]{1,5}\\s*\\))?(?![A-Za-z\\-])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.flow.rdi.rpgle"
+        },
+        "2": {
+          "name": "constant.language.rpgle.fixed.c.extender"
+        }
+      }
+    },
+    {
+      "comment": "Factor 1 (positions 12-25).",
+      "name": "variable.other.factor.rdi",
+      "match": "(?<=^.{11})[^'\\s][^'\\s]{0,13}"
+    },
+    {
+      "comment": "Factor 2 (positions 36-49). Literals are still scoped by the grammar.",
+      "name": "variable.other.factor2.rdi",
+      "match": "(?<=^.{35})[^'\\s][^'\\s]{0,13}"
+    },
+    {
+      "comment": "Result field (positions 50-63).",
+      "name": "variable.other.factor.rdi",
+      "match": "(?<=^.{49})[^'\\s][^'\\s]{0,13}"
+    }
+  ]
+}

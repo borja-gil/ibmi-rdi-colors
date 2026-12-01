@@ -1,0 +1,17 @@
+{
+  "scopeName": "rdi.rpgle.fixedd.injection",
+  "comment": "Fixed-format D specifications. Low priority (R:): only scopes what the RPGLE grammar leaves unscoped.",
+  "injectionSelector": "R:rpgle.fixed.d - comment - string",
+  "patterns": [
+    {
+      "comment": "Name (positions 7-21; a subfield may be indented one position).",
+      "name": "variable.other.dname.rdi.rpgle",
+      "match": "(?:(?<=^.{6})|(?<=^.{7}))[A-Za-z@#$_][A-Za-z0-9@#$_.]*"
+    },
+    {
+      "comment": "Plain values in the keywords area (position 44 onwards), such as TABLE in ALT(TABLE).",
+      "name": "meta.value.rdi.rpgle.d",
+      "match": "(?<=^.{43}.{0,36})[A-Za-z0-9_@#$.*]+"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scopeName": "rdi.dds.injection",
+  "injectionSelector": "source.dds.pf - string - comment, source.dds.lf - string - comment, source.dds.dspf - string - comment, source.dds.prtf - string - comment, source.dds.icff - string - comment",
+  "patterns": [
+    {
+      "comment": "Record, field or key name: columns 19-28.",
+      "name": "entity.name.field.rdi.dds",
+      "match": "(?<=^.{18})[A-Za-z@#$&][A-Za-z0-9_@#$]{0,9}"
+    },
+    {
+      "comment": "Unscoped values in the functions area (column 45 onwards), such as MYFILE in PFILE(MYFILE) or ROW in CSRLOC(ROW COL). RDi colours them like the keyword.",
+      "name": "meta.value.rdi.dds",
+      "match": "(?<=^.{44}.{0,35})[A-Za-z0-9_@#$&./*%]+"
+    },
+    {
+      "comment": "Keyword parentheses (TEXT(...), COLHDG(...)...).",
+      "name": "punctuation.parenthesis.rdi.dds",
+      "match": "[()]"
+    }
+  ]
+}

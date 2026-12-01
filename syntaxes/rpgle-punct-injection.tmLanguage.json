@@ -1,0 +1,12 @@
+{
+  "scopeName": "rdi.rpgle.punct.injection",
+  "comment": "Low priority (R:): the RPGLE grammar rules that end on ; or ) go first, so their blocks are still closed properly.",
+  "injectionSelector": "R:source.rpgle - comment - string - meta.embedded.sql.rdi - meta.fixed.extfactor2.rdi",
+  "patterns": [
+    {
+      "comment": "RPG parentheses, semicolons and commas.",
+      "name": "punctuation.rdi.rpgle",
+      "match": "[();,]"
+    }
+  ]
+}

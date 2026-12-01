@@ -1,0 +1,139 @@
+{
+  "scopeName": "rdi.rpgle.injection",
+  "comment": "High priority (L:). The SQL rules start at the same position as the RPGLE grammar ones (freeSQL, fixedfreeSQL and fixedSQL) to replace them, so the whole SQL block gets a scope and can be coloured like RDi.",
+  "injectionSelector": "L:source.rpgle - comment - string - meta.embedded.sql.rdi - rpgle.fixed",
+  "patterns": [
+    {
+      "comment": "EXEC SQL ... ; in free format (**FREE or columns 8-80).",
+      "name": "meta.embedded.sql.rdi",
+      "begin": "(?i)(?=(^\\s*(EXEC)\\s+(SQL)\\b))",
+      "end": "(;)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.terminator.rpgle.sql"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#execsql"
+        },
+        {
+          "include": "source.rpgle#comments"
+        },
+        {
+          "include": "#setoption"
+        },
+        {
+          "include": "source.rpgle#sqlcommon"
+        },
+        {
+          "include": "#sqlpunct"
+        }
+      ]
+    },
+    {
+      "comment": "EXEC SQL ... ; in free format inside a fixed-format source with something in columns 1-5.",
+      "name": "meta.embedded.sql.rdi",
+      "begin": "(?i)(?=(^.{5}\\s*(EXEC)\\s+(SQL)\\b))",
+      "end": "(;)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.terminator.rpgle.sql"
+        }
+      },
+      "patterns": [
+        {
+          "include": "source.rpgle#fixedcomment"
+        },
+        {
+          "include": "#execsql"
+        },
+        {
+          "include": "#setoption"
+        },
+        {
+          "include": "source.rpgle#sqlcommon"
+        },
+        {
+          "include": "#sqlpunct"
+        }
+      ]
+    },
+    {
+      "comment": "Fixed-format C/EXEC SQL ... C/END-EXEC. The C/END-EXEC line is still scoped by the RPGLE grammar.",
+      "name": "meta.embedded.sql.rdi",
+      "begin": "(?i)(?=(^.{5}(C)(\\/EXEC)\\s+(SQL)\\b))",
+      "end": "(?i)(?=(^.{5}(C)(\\/END\\-EXEC)\\b))",
+      "patterns": [
+        {
+          "name": "keyword.other.rpgle.sql",
+          "match": "(?i)(C)(\\/EXEC)\\s+(SQL)\\b"
+        },
+        {
+          "include": "source.rpgle#fixedcomment"
+        },
+        {
+          "name": "keyword.other.rpgle.fixed.specs",
+          "match": "(?i)(C[\\+|\\/])"
+        },
+        {
+          "include": "#setoption"
+        },
+        {
+          "include": "source.rpgle#sqlcommon"
+        },
+        {
+          "include": "#sqlpunct"
+        }
+      ]
+    },
+    {
+      "comment": "Flow control opcodes (RDi colours them differently from the other opcodes).",
+      "name": "keyword.control.flow.rdi.rpgle",
+      "match": "(?i)(?<![A-Z0-9_#@$-])(ELSEIF|ELSE|ENDIF|IF|DOU|DOW|ENDDO|FOR-EACH|FOR|ENDFOR|SELECT|WHEN-IN|WHEN-IS|WHEN|OTHER|ENDSL|EXSR|LEAVESR|LEAVE|ITER|RETURN|MONITOR|ON-ERROR|ON-EXCP|ON-EXIT|ENDMON)(?![A-Z0-9_#@$-])"
+    }
+  ],
+  "repository": {
+    "execsql": {
+      "name": "keyword.other.rpgle.sql",
+      "match": "(?i)(EXEC)\\s+(SQL)\\b"
+    },
+    "setoption": {
+      "comment": "SET OPTION statement: only here are the option names (DATFMT, COMMIT...) coloured as SQL keywords, so a column with the same name elsewhere is not.",
+      "begin": "(?i)\\b(SET)\\s+(OPTION)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.rpgle.sql.reserved"
+        },
+        "2": {
+          "name": "keyword.operator.rpgle.sql.reserved"
+        }
+      },
+      "end": "(?=;)|(?i)(?=^.{5}C/END-EXEC\\b)",
+      "patterns": [
+        {
+          "include": "source.rpgle#comments"
+        },
+        {
+          "include": "#sqloptions"
+        },
+        {
+          "include": "source.rpgle#sqlcommon"
+        },
+        {
+          "include": "#sqlpunct"
+        }
+      ]
+    },
+    "sqloptions": {
+      "comment": "SET OPTION option names (DATFMT = *ISO...). The RPGLE grammar does not know them as SQL words, but RDi colours them like the SQL keywords.",
+      "name": "keyword.other.sqloption.rdi",
+      "match": "(?i)\\b(ALWBLK|ALWCPYDTA|CLOSQLCSR|CNULRQD|COMMIT|CONACC|DATFMT|DATSEP|DBGVIEW|DECFLTRND|DECMPT|DECRESULT|DFTRDBCOL|DLYPRP|DYNDFTCOL|DYNUSRPRF|EVENTF|EXTIND|LANGID|MONITOR|NAMING|OPTLOB|OUTPUT|RDBCNNMTH|SQLCA|SQLCURRULE|SQLPATH|SRTSEQ|SYSTIME|TGTRLS|TIMFMT|TIMSEP|USRPRF)\\b(?=\\s*=)"
+    },
+    "sqlpunct": {
+      "comment": "SQL separators.",
+      "name": "punctuation.separator.rdi.sql",
+      "match": "[(),.]"
+    }
+  }
+}

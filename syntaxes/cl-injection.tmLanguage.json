@@ -1,0 +1,32 @@
+{
+  "scopeName": "rdi.cl.injection",
+  "comment": "High priority (L:): rules that replace the CL grammar rules starting at the same position, to colour like RDi.",
+  "injectionSelector": "L:source.cl - comment - string",
+  "patterns": [
+    {
+      "comment": "Word right after a parenthesis: a command inside another one (THEN(GOTO ...), THEN(RETURN), THEN(DO), CMD(CALL ...)) or a value. RDi colours it as a value.",
+      "name": "meta.value.rdi.cl",
+      "match": "(?<=\\()[A-Za-z][A-Za-z0-9_@#$]*(?=[\\s)])"
+    },
+    {
+      "comment": "Symbolic operators (=, >, <, >=, <=, ¬=, ||, |>, |<).",
+      "name": "keyword.operator.rdi.cl",
+      "match": "\\|\\||\\|>|\\|<|[¬!<>]?=|[<>]"
+    },
+    {
+      "comment": "Built-in functions: %SST, %SUBSTRING, %BIN, %TRIM...",
+      "name": "support.function.builtin.rdi.cl",
+      "match": "%[A-Za-z]+(?=\\s*\\()"
+    },
+    {
+      "comment": "CL programming commands (RDi underlines them).",
+      "name": "keyword.control.rdi.cl",
+      "match": "(?i)(?<![(&%*\\w])(CHGVAR|IF|ELSE|DO|ENDDO|DOWHILE|DOUNTIL|DOFOR|LEAVE|ITERATE|SELECT|WHEN|OTHERWISE|ENDSELECT|GOTO|MONMSG|CALL|CALLPRC|CALLSUBR|SUBR|ENDSUBR|RTNSUBR|RETURN|PGM|ENDPGM|DCL|DCLF|RCVF|SNDF|SNDRCVF|ENDRCV|WAIT|DCLPRCOPT|INCLUDE)(?=\\s|$)"
+    },
+    {
+      "comment": "Continuation character at the end of the line.",
+      "name": "punctuation.continuation.rdi.cl",
+      "match": "[+-](?=\\s*$)"
+    }
+  ]
+}

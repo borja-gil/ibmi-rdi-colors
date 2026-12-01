@@ -1,0 +1,88 @@
+{
+  "name": "ibmi-rdi-colors",
+  "displayName": "IBM i: RDi Colors",
+  "description": "Dark Modern RDi color theme: colors DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE (free and fixed format), RPG III and CL sources like the IBM Rational Developer for i (RDi) editor.",
+  "version": "1.0.0",
+  "publisher": "borjagil",
+  "author": { "name": "Borja Gil" },
+  "repository": { "type": "git", "url": "https://github.com/borja-gil/ibmi-rdi-colors.git" },
+  "bugs": { "url": "https://github.com/borja-gil/ibmi-rdi-colors/issues" },
+  "homepage": "https://github.com/borja-gil/ibmi-rdi-colors#readme",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Themes", "Programming Languages"],
+  "keywords": ["IBM i", "AS400", "iSeries", "RPG", "RPGLE", "SQLRPGLE", "DDS", "DSPF", "CL", "RDi", "theme"],
+  "extensionDependencies": ["barrettotte.ibmi-languages"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dark Modern RDi",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-modern-rdi-color-theme.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "rdi.dds.injection",
+        "path": "./syntaxes/dds-injection.tmLanguage.json",
+        "injectTo": ["source.dds.pf", "source.dds.lf", "source.dds.dspf", "source.dds.prtf", "source.dds.icff"]
+      },
+      {
+        "scopeName": "rdi.dds.comment.injection",
+        "path": "./syntaxes/dds-comment-injection.tmLanguage.json",
+        "injectTo": ["source.dds.pf", "source.dds.lf", "source.dds.dspf", "source.dds.prtf", "source.dds.icff"]
+      },
+      {
+        "scopeName": "rdi.rpgle.injection",
+        "path": "./syntaxes/rpgle-injection.tmLanguage.json",
+        "injectTo": ["source.rpgle"]
+      },
+      {
+        "scopeName": "rdi.rpgle.punct.injection",
+        "path": "./syntaxes/rpgle-punct-injection.tmLanguage.json",
+        "injectTo": ["source.rpgle"]
+      },
+      {
+        "scopeName": "rdi.rpgle.fixed.injection",
+        "path": "./syntaxes/rpgle-fixed-injection.tmLanguage.json",
+        "injectTo": ["source.rpgle"]
+      },
+      {
+        "scopeName": "rdi.rpgle.fixedcomment.injection",
+        "path": "./syntaxes/rpgle-fixedcomment-injection.tmLanguage.json",
+        "injectTo": ["source.rpgle"]
+      },
+      {
+        "scopeName": "rdi.rpgle.fixedd.injection",
+        "path": "./syntaxes/rpgle-fixedd-injection.tmLanguage.json",
+        "injectTo": ["source.rpgle"]
+      },
+      {
+        "scopeName": "rdi.rpg.injection",
+        "path": "./syntaxes/rpg-injection.tmLanguage.json",
+        "injectTo": ["source.rpg"]
+      },
+      {
+        "scopeName": "rdi.cl.injection",
+        "path": "./syntaxes/cl-injection.tmLanguage.json",
+        "injectTo": ["source.cl"]
+      },
+      {
+        "scopeName": "rdi.cl.values.injection",
+        "path": "./syntaxes/cl-values-injection.tmLanguage.json",
+        "injectTo": ["source.cl"]
+      }
+    ],
+    "configurationDefaults": {
+      "[dds.pf]": { "editor.language.colorizedBracketPairs": [] },
+      "[dds.lf]": { "editor.language.colorizedBracketPairs": [] },
+      "[dds.dspf]": { "editor.language.colorizedBracketPairs": [] },
+      "[dds.prtf]": { "editor.language.colorizedBracketPairs": [] },
+      "[dds.icff]": { "editor.language.colorizedBracketPairs": [] },
+      "[rpgle]": { "editor.language.colorizedBracketPairs": [] },
+      "[rpg]": { "editor.language.colorizedBracketPairs": [] },
+      "[cl]": { "editor.language.colorizedBracketPairs": [] }
+    }
+  }
+}

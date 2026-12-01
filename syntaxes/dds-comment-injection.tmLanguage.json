@@ -1,0 +1,31 @@
+{
+  "scopeName": "rdi.dds.comment.injection",
+  "comment": "High priority (L:) DDS rules that replace the grammar rules starting at the same position: comment lines (the A in position 6 is scoped separately) and negated indicators (the N is scoped separately from the number).",
+  "injectionSelector": "L:source.dds.pf - comment - string, L:source.dds.lf - comment - string, L:source.dds.dspf - comment - string, L:source.dds.prtf - comment - string, L:source.dds.icff - comment - string",
+  "patterns": [
+    {
+      "match": "^(.{5})([A-Za-z])(\\*.*)$",
+      "captures": {
+        "1": {
+          "name": "comment.gutter"
+        },
+        "2": {
+          "name": "keyword.other.dds.spec.rdi"
+        },
+        "3": {
+          "name": "comment.line.dds"
+        }
+      }
+    },
+    {
+      "comment": "N of a negated conditioning indicator (positions 8, 11 and 14). RDi colours the N differently from the number.",
+      "name": "constant.language.dds.negate.rdi",
+      "match": "(?i)(?:(?<=^.{5}[A ].)|(?<=^.{5}[A ].{4})|(?<=^.{5}[A ].{7}))N(?=[0-9]{2})"
+    },
+    {
+      "comment": "Indicator number after an N (the grammar rule no longer matches it once the N has been consumed).",
+      "name": "constant.language.dds.indicator.rdi",
+      "match": "(?i)(?:(?<=^.{5}[A ].N)|(?<=^.{5}[A ].{4}N)|(?<=^.{5}[A ].{7}N))[0-9]{2}"
+    }
+  ]
+}

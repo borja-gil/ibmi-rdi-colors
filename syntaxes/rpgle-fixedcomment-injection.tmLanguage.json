@@ -1,0 +1,21 @@
+{
+  "scopeName": "rdi.rpgle.fixedcomment.injection",
+  "comment": "Fixed-format comment line (* in position 7): RDi colours the specification letter (position 6) as in any other line. Replaces the RPGLE grammar comment rule, which starts at the same position.",
+  "injectionSelector": "L:source.rpgle - rpgle.free.allfree - rpgle.fixed - comment - string - meta.embedded.sql.rdi",
+  "patterns": [
+    {
+      "match": "^(.{5})([A-Za-z])(\\*.*)$",
+      "captures": {
+        "1": {
+          "name": "comment.gutter"
+        },
+        "2": {
+          "name": "keyword.other.rpgle.fixed.specs"
+        },
+        "3": {
+          "name": "comment.line.rpgle.fixed"
+        }
+      }
+    }
+  ]
+}

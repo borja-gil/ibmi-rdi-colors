@@ -1,0 +1,17 @@
+     A*%%TS  SD  20260101  120000  USER        REL-V7R4M0  5770-WDS
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R SCREEN01
+     A                                      CA03(03 'Exit')
+     A N50                                  CF04(04 'Prompt')
+     A  50 51N52                            CF06(06 'New')
+     A                                      RTNCSRLOC(&CURREC &CURFLD)
+     A            CURREC        10A  H
+     A            CURFLD        10A  H
+     A            PGMNAM        10A  O  1  2DSPATR(HI)
+     A                                  1 30'CUSTOMER MAINTENANCE'
+     A                                      DSPATR(HI)
+     A                                  3  2'Customer:'
+     A            SCRID         10Y 0B  3 13DSPATR(HI)
+     A                                      CHECK(RB)
+     A  60                                  DSPATR(PR)
+     A                                 23  2'F3=Exit   F4=Prompt'

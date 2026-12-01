@@ -1,0 +1,82 @@
+{
+  "scopeName": "rdi.rpg.injection",
+  "comment": "RPG III (RPG/400): column-based scopes to colour it like RDi. High priority (L:): the rules start at the same column as the RPG grammar rules and replace them.",
+  "injectionSelector": "L:source.rpg - comment - string - variable.other.rpg.sql - keyword.other.rpg.precompiler",
+  "patterns": [
+    {
+      "comment": "Comment line (* in position 7): columns 1-5, specification letter and comment.",
+      "match": "^(.{5})([A-Za-z])(\\*.*)$",
+      "captures": {
+        "1": {
+          "name": "comment.gutter"
+        },
+        "2": {
+          "name": "keyword.other.rpg.spec.rdi"
+        },
+        "3": {
+          "name": "comment.line.rpg"
+        }
+      }
+    },
+    {
+      "comment": "Specification letter (position 6), including the one in C/COPY, I/COPY...",
+      "name": "keyword.other.rpg.spec.rdi",
+      "match": "(?i)(?<=^.{5})[HFELICO]"
+    },
+    {
+      "comment": "Opcode (positions 28-32). Unlike RPGLE, RDi colours every RPG III opcode the same, control opcodes included.",
+      "name": "keyword.other.rpg.operation.rdi",
+      "match": "(?i)(?<=^.{5}C.{21})[^\\s]{1,5}"
+    },
+    {
+      "comment": "Factor 1 (positions 18-27).",
+      "name": "variable.other.factor1.rpg.rdi",
+      "match": "(?i)(?<=^.{5}C.{11})[^'\\s][^'\\s]{0,9}"
+    },
+    {
+      "comment": "Factor 2 (positions 33-42). Literals are still scoped by the grammar.",
+      "name": "variable.other.factor2.rdi",
+      "match": "(?i)(?<=^.{5}C.{26})[^'\\s][^'\\s]{0,9}"
+    },
+    {
+      "comment": "F specification: file name (positions 7-14).",
+      "name": "variable.other.fname.rpg.rdi",
+      "match": "(?i)(?<=^.{5}F)[A-Za-z@#$][A-Za-z0-9_@#$]{0,7}"
+    },
+    {
+      "comment": "F continuation line: external record name (positions 19-28), as in RENAME. At least two characters, so that the E/F file format (position 19) of a normal F line is not matched.",
+      "name": "variable.other.fname.rpg.rdi",
+      "match": "(?i)(?<=^.{5}F.{12})[A-Za-z@#$][A-Za-z0-9_@#$]{1,9}"
+    },
+    {
+      "comment": "F specification: the RENAME option (positions 54-59). RDi colours it differently from INFSR.",
+      "name": "support.function.rpg.f.option.rename.rdi",
+      "match": "(?i)(?<=^.{5}F.{47})RENAME"
+    },
+    {
+      "comment": "F specification: continuation option value (positions 60-65), such as *PSSR in INFSR *PSSR.",
+      "name": "variable.other.foption.rpg.rdi",
+      "match": "(?i)(?<=^.{5}F.{53})[^\\s]{1,6}"
+    },
+    {
+      "comment": "I specification: file or data structure name (positions 7-14).",
+      "name": "variable.other.iname.rpg.rdi",
+      "match": "(?i)(?<=^.{5}I)[A-Za-z@#$][A-Za-z0-9_@#$]{0,7}"
+    },
+    {
+      "comment": "I specification: external name of an externally described data structure (positions 21-30, after DS).",
+      "name": "variable.other.iname.rpg.rdi",
+      "match": "(?i)(?<=^.{5}I.{12}DS)[^\\s]{1,10}"
+    },
+    {
+      "comment": "I specification: field name (positions 53-58).",
+      "name": "variable.other.iname.rpg.rdi",
+      "match": "(?i)(?<=^.{5}I.{46})[^\\s]{1,6}"
+    },
+    {
+      "comment": "Result field (positions 43-48).",
+      "name": "variable.other.factor.rdi",
+      "match": "(?i)(?<=^.{5}C.{36})[^'\\s][^'\\s]{0,5}"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+     FCUSTOMERIF  E           K        DISK
+     I           UDS
+     I                                        1   30LDCOD
+     IDSWORK      DS                        100
+     I                                        1  10 WNAME
+     C* -----------------------------------------------------------
+     C* INIT - Initialize work fields
+     C* -----------------------------------------------------------
+     C           INIT      BEGSR
+     C                     Z-ADD*ZEROS    WTOTAL 112
+     C                     CLEARWNAME
+     C           *IN50     IFEQ *ON
+     C                     MOVE 'X'       WSTS    1
+     C                     END
+     C                     ENDSR
+     C/COPY QRPGSRC,ERRHDL
