@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
 - RPGLE fixed format: the file name in F specifications (positions 7-16) is now white, as in RDi, instead of cyan.
 - RPGLE: indicators (`*in50`, `*inlr`, `*inkc`, `*in(50)`...) are now white, as in RDi, instead of the special values color.
