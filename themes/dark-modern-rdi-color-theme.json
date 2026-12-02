@@ -218,10 +218,17 @@
       }
     },
     {
-      "name": "RPGLE - special values (*ISO, *on, *inxx...)",
+      "name": "RPGLE - special values (*ISO, *on, *off...)",
       "scope": "constant.language.rpgle",
       "settings": {
         "foreground": "#ADADFF"
+      }
+    },
+    {
+      "name": "RPGLE - indicators (*in50, *inlr, *inkc, *in(50)...): white, as in RDi",
+      "scope": "constant.language.rpgle.indicator",
+      "settings": {
+        "foreground": "#FFFFFF"
       }
     },
     {
@@ -369,7 +376,7 @@
       }
     },
     {
-      "name": "RPG fixed - F specification: all cyan (name, IF/UF/O, A, E, K, DISK and keywords)",
+      "name": "RPG fixed - F specification: cyan except the file name (IF/UF/O, A, E, K, DISK and keywords)",
       "scope": [
         "rpgle.fixed.f",
         "constant.language.rpgle.fixed.f",
@@ -486,6 +493,13 @@
       ],
       "settings": {
         "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPG fixed - F specification: file name",
+      "scope": "variable.other.fname.rdi.rpgle",
+      "settings": {
+        "foreground": "#FFFFFF"
       }
     },
     {

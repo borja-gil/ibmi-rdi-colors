@@ -59,6 +59,11 @@
         "injectTo": ["source.rpgle"]
       },
       {
+        "scopeName": "rdi.rpgle.fixedf.injection",
+        "path": "./syntaxes/rpgle-fixedf-injection.tmLanguage.json",
+        "injectTo": ["source.rpgle"]
+      },
+      {
         "scopeName": "rdi.rpg.injection",
         "path": "./syntaxes/rpg-injection.tmLanguage.json",
         "injectTo": ["source.rpg"]

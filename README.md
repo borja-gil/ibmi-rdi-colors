@@ -62,6 +62,7 @@ All screenshots are taken from the sample sources in the `samples` folder of the
 | Lengths, numbers, `%xxx` built-ins | yellow `#FFFF2E` |
 | Literals, data types | pink `#FFADFF` |
 | Indicators | bright green `#2EFF2E` |
+| File name (F specs), name (D specs), `*inxx` indicators in RPGLE expressions | white `#FFFFFF` |
 | Special values `*xxx` | lilac `#ADADFF` (RPG) / green (CL, DDS) |
 | Factor 1 and result field (fixed RPGLE) | grey `#ADADAD` |
 

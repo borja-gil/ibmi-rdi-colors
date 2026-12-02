@@ -1,0 +1,12 @@
+{
+  "scopeName": "rdi.rpgle.fixedf.injection",
+  "comment": "Fixed-format F specifications. Low priority (R:): only scopes what the RPGLE grammar leaves unscoped.",
+  "injectionSelector": "R:rpgle.fixed.f - comment - string",
+  "patterns": [
+    {
+      "comment": "File name (positions 7-16). RDi shows it in white, unlike the rest of the line.",
+      "name": "variable.other.fname.rdi.rpgle",
+      "match": "(?<=^.{6})[A-Za-z@#$][A-Za-z0-9_@#$]{0,9}"
+    }
+  ]
+}
