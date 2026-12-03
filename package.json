@@ -2,7 +2,7 @@
   "name": "ibmi-rdi-colors",
   "displayName": "IBM i: RDi Colors",
   "description": "Dark Modern RDi color theme: colors DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE (free and fixed format), RPG III and CL sources like the IBM Rational Developer for i (RDi) editor.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "borjagil",
   "author": { "name": "Borja Gil" },
   "repository": { "type": "git", "url": "https://github.com/borja-gil/ibmi-rdi-colors.git" },
@@ -20,6 +20,11 @@
         "label": "Dark Modern RDi",
         "uiTheme": "vs-dark",
         "path": "./themes/dark-modern-rdi-color-theme.json"
+      },
+      {
+        "label": "Dark Dimmed RDi",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-dimmed-rdi-color-theme.json"
       }
     ],
     "grammars": [

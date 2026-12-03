@@ -3,3 +3,5 @@ samples/**
 .vscode/**
 .git/**
 .gitignore
+src/**
+scripts/**

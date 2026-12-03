@@ -1,0 +1,45 @@
+{
+  "description": "One entry per color theme. scripts/build-themes.ps1 writes each theme to themes/<file> from the rules in src/rdi-rules.json, replacing every color slot with the hex color the variant gives it. The color slots are named after the RDi color they stand for in Dark Modern RDi.",
+  "variants": [
+    {
+      "file": "dark-modern-rdi-color-theme.json",
+      "name": "Dark Modern RDi",
+      "include": "./dark_modern.json",
+      "colors": {
+        "white": "#FFFFFF",
+        "gray": "#ADADAD",
+        "cyan": "#2EFFFF",
+        "lightCyan": "#ADFFFF",
+        "yellow": "#FFFF2E",
+        "lightYellow": "#FFFFAD",
+        "pink": "#FFADFF",
+        "magenta": "#FF2EFF",
+        "salmon": "#FFADAD",
+        "green": "#2EFF2E",
+        "lightGreen": "#ADFFAD",
+        "lavender": "#ADADFF",
+        "notCompared": "#569CD6"
+      }
+    },
+    {
+      "file": "dark-dimmed-rdi-color-theme.json",
+      "name": "Dark Dimmed RDi",
+      "include": "./dark_dimmed.json",
+      "colors": {
+        "white": "#CDD9E5",
+        "gray": "#909DAB",
+        "cyan": "#6CB6FF",
+        "lightCyan": "#96D0FF",
+        "yellow": "#C69026",
+        "lightYellow": "#EAC55F",
+        "pink": "#FC8DC7",
+        "magenta": "#E275AD",
+        "salmon": "#FF938A",
+        "green": "#57AB5A",
+        "lightGreen": "#8DDB8C",
+        "lavender": "#DCBDFB",
+        "notCompared": "#F69D50"
+      }
+    }
+  ]
+}

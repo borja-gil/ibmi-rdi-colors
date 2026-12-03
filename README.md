@@ -1,10 +1,14 @@
 # IBM i: RDi Colors
 
-Color your IBM i sources in VS Code **the way the IBM Rational Developer for i (RDi) editor does**, on top of VS Code's Dark Modern theme.
+Color your IBM i sources in VS Code **the way the IBM Rational Developer for i (RDi) editor does**. Comes with two dark color themes: **Dark Modern RDi**, with the bright RDi colors on top of VS Code's Dark Modern theme, and **Dark Dimmed RDi**, with softer colors based on GitHub's Dark Dimmed palette.
 
 *[Leer en español](#español)*
 
 ## Screenshots
+
+**Dark Dimmed RDi (SQLRPGLE, free format)**
+
+![Dark Dimmed RDi theme with SQLRPGLE](images/screenshot-sqlrpgle-dimmed.png)
 
 **RPGLE, fixed format**
 
@@ -30,11 +34,13 @@ Color your IBM i sources in VS Code **the way the IBM Rational Developer for i (
 
 ![CL](images/screenshot-cl.png)
 
-All screenshots are taken from the sample sources in the `samples` folder of the repository.
+All screenshots except the first one use the **Dark Modern RDi** theme. They are all taken from the sample sources in the `samples` folder of the repository.
 
 ## Features
 
-- **`Dark Modern RDi` color theme**: VS Code's Dark Modern theme with RDi colors for IBM i sources. Every other language looks exactly as in Dark Modern.
+- **Two color themes** with RDi colors for IBM i sources:
+  - **`Dark Modern RDi`**: VS Code's Dark Modern theme with the bright RDi colors. Every other language looks exactly as in Dark Modern.
+  - **`Dark Dimmed RDi`**: a gray-blue background (`#22272E`) and the same RDi color scheme in softer tones, based on GitHub's Dark Dimmed palette. Easier on the eyes in long sessions. Other languages get GitHub Dark Dimmed style colors.
 - **Column-aware coloring rules** that complement the grammars of the *IBM i Languages* extension, so that things RDi colors differently are told apart:
   - **DDS (PF, LF, DSPF, PRTF):** record and field names, conditioning indicators (the `N` apart from the number), values inside keywords, the `A` on comment lines.
   - **RPGLE / SQLRPGLE free format:** flow control opcodes (`if`, `dow`, `exsr`...) apart from the rest, the whole `exec sql ... ;` block, parentheses and semicolons.
@@ -50,31 +56,42 @@ All screenshots are taken from the sample sources in the `samples` folder of the
 ## Usage
 
 1. Install the extension.
-2. Press `Ctrl+K Ctrl+T` (or run *Preferences: Color Theme*) and pick **Dark Modern RDi**.
+2. Press `Ctrl+K Ctrl+T` (or run *Preferences: Color Theme*) and pick **Dark Modern RDi** or **Dark Dimmed RDi**.
 
 ## Main colors
 
-| Element | Color |
-|---|---|
-| Comments | salmon `#FFADAD` |
-| Specification letter, DDS names, opcodes | cyan `#2EFFFF` / light cyan `#ADFFFF` |
-| RPGLE control opcodes (in RPG III all opcodes are cyan), DDS keywords, RPG operators | green `#ADFFAD` |
-| Lengths, numbers, `%xxx` built-ins | yellow `#FFFF2E` |
-| Literals, data types | pink `#FFADFF` |
-| Indicators | bright green `#2EFF2E` |
-| File name (F specs), name (D specs), `*inxx` indicators in RPGLE expressions | white `#FFFFFF` |
-| Special values `*xxx` | lilac `#ADADFF` (RPG) / green (CL, DDS) |
-| Factor 1 and result field (fixed RPGLE) | grey `#ADADAD` |
+| Element | Dark Modern RDi | Dark Dimmed RDi |
+|---|---|---|
+| Comments | salmon `#FFADAD` | `#FF938A` |
+| Specification letter, DDS names, opcodes | cyan `#2EFFFF` / light cyan `#ADFFFF` | `#6CB6FF` / `#96D0FF` |
+| RPGLE control opcodes (in RPG III all opcodes are cyan), DDS keywords, RPG operators | green `#ADFFAD` | `#8DDB8C` |
+| Lengths, numbers, `%xxx` built-ins | yellow `#FFFF2E` | `#C69026` |
+| Literals, data types | pink `#FFADFF` | `#FC8DC7` |
+| Indicators | bright green `#2EFF2E` | `#57AB5A` |
+| File name (F specs), name (D specs), `*inxx` indicators in RPGLE expressions | white `#FFFFFF` | `#CDD9E5` |
+| Special values `*xxx` | lilac `#ADADFF` (RPG) / green (CL, DDS) | `#DCBDFB` / green |
+| Factor 1 and result field (fixed RPGLE) | grey `#ADADAD` | `#909DAB` |
 
 ## Known limitations
 
-- Dark theme only.
+- Dark themes only.
 - Column-based coloring assumes the standard layout of each specification. A source with shifted columns is colored wrongly, just as in RDi.
-- A few rarely used items keep the Dark Modern colors because they have not been compared with RDi yet: the EQ indicator of C specs and RPGLE I and P specs.
+- A few rarely used items have not been compared with RDi yet and keep a provisional color (blue `#569CD6` in Dark Modern RDi, orange `#F69D50` in Dark Dimmed RDi): the EQ indicator of C specs and RPGLE I and P specs.
+
+## Building the themes
+
+The theme files in `themes/*-rdi-color-theme.json` are generated, so do not edit them by hand. The coloring rules are in `src/rdi-rules.json`, where each rule names a color slot (`cyan`, `salmon`...), and `src/variants.json` gives each theme its color for every slot. After changing either file, regenerate the themes with:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts/build-themes.ps1
+```
+
+Add `-Check` to only verify that the themes are up to date, without writing anything.
 
 ## Credits
 
-- Based on the Dark Modern theme of Visual Studio Code (© Microsoft Corporation, MIT license). See `ThirdPartyNotices.txt`.
+- Dark Modern RDi is based on the Dark Modern theme of Visual Studio Code (© Microsoft Corporation, MIT license). See `ThirdPartyNotices.txt`.
+- Dark Dimmed RDi uses colors from GitHub's Primer *dark dimmed* palette (© GitHub Inc., MIT license). See `ThirdPartyNotices.txt`.
 - Uses the grammars of [IBM i Languages](https://github.com/barrettotte/vscode-ibmi-languages) by Barrett Otte.
 - Not affiliated with or endorsed by IBM. *IBM i* and *Rational Developer for i* are trademarks of IBM.
 
@@ -82,18 +99,22 @@ All screenshots are taken from the sample sources in the `samples` folder of the
 
 ## Español
 
-Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Developer for i (RDi)**, sobre el tema Dark Modern de VS Code. Las capturas de arriba muestran el resultado con los fuentes de ejemplo de la carpeta `samples`.
+Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Developer for i (RDi)**. Las capturas de arriba muestran el resultado con los fuentes de ejemplo de la carpeta `samples`: la primera con el tema Dark Dimmed RDi y las demás con Dark Modern RDi.
 
 **Qué incluye**
 
-- **Tema `Dark Modern RDi`**: el tema Dark Modern con los colores de RDi para los fuentes del IBM i. El resto de lenguajes se ven igual que en Dark Modern.
+- **Dos temas de color** con los colores de RDi para los fuentes del IBM i:
+  - **`Dark Modern RDi`**: el tema Dark Modern de VS Code con los colores vivos de RDi. El resto de lenguajes se ven igual que en Dark Modern.
+  - **`Dark Dimmed RDi`**: fondo gris azulado (`#22272E`) y el mismo esquema de colores de RDi en tonos más suaves, basado en la paleta Dark Dimmed de GitHub. Cansa menos la vista en sesiones largas. El resto de lenguajes usan colores al estilo de GitHub Dark Dimmed.
 - **Reglas de coloreado por columnas** que completan las gramáticas de *IBM i Languages*, para DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE en free y en formato fijo, RPG III y CL.
 - Desactiva el coloreado de paréntesis por parejas en estos lenguajes, para que salgan del color de RDi.
 
 **Requisitos:** la extensión [IBM i Languages](https://marketplace.visualstudio.com/items?itemName=barrettotte.ibmi-languages), que se instala sola como dependencia.
 
-**Cómo se usa:** instala la extensión, pulsa `Ctrl+K Ctrl+T` (o *Preferencias: Tema de color*) y elige **Dark Modern RDi**.
+**Cómo se usa:** instala la extensión, pulsa `Ctrl+K Ctrl+T` (o *Preferencias: Tema de color*) y elige **Dark Modern RDi** o **Dark Dimmed RDi**.
 
-**Limitaciones:** solo hay versión oscura; el coloreado por columnas supone el formato estándar de cada especificación; el indicador EQ de las especificaciones C y las especificaciones I y P de RPGLE conservan los colores de Dark Modern.
+**Limitaciones:** solo hay temas oscuros; el coloreado por columnas supone el formato estándar de cada especificación; el indicador EQ de las especificaciones C y las especificaciones I y P de RPGLE aún no se han comparado con RDi y llevan un color provisional.
+
+**Cómo se generan los temas:** los ficheros `themes/*-rdi-color-theme.json` se generan, no se editan a mano. Las reglas están en `src/rdi-rules.json` y los colores de cada tema en `src/variants.json`; después de cambiarlos se regeneran con `powershell -ExecutionPolicy Bypass -File scripts/build-themes.ps1` (con `-Check` solo comprueba que estén al día).
 
 No está afiliado ni respaldado por IBM. *IBM i* y *Rational Developer for i* son marcas de IBM.
