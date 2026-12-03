@@ -10,6 +10,15 @@
 // the mouse. When a click then lands at the end of that same line, the line is
 // padded with real spaces up to that column and the cursor is put there.
 //
+// The hints are all at the end of the text, but VS Code lets the cursor be drawn
+// after any of them. So when the cursor is already at the end of a line, a
+// click beyond it on that same line leaves the cursor where it was in the
+// document (only where it is drawn changes), VS Code reports no selection
+// change, and what is typed next goes to the end of the text. To avoid that,
+// when the mouse moves over the free columns of the line the cursor is at the
+// end of, the line gets one blank after the cursor ("armed"): the cursor is no
+// longer at the end, so the click moves it and is seen.
+//
 // The padding is taken away again when the cursor leaves the line and nothing
 // was typed after it: if the padding is still the last change, it is undone (so
 // a file that was not dirty becomes clean again); otherwise the trailing blanks
@@ -280,6 +289,13 @@ class VirtualSpace {
 
   // Marks as fine the lines around the center, growing on each side while the
   // decorations still fit in the budget.
+  // Moves the lines with one hint per column to around line, if they are not there.
+  _centerBand(uri, line) {
+    if (this._band && this._band.uri === uri && Math.abs(this._band.line - line) < RECENTER_LINES) return;
+    this._band = { uri, line };
+    this._onDidChangeInlayHints.fire();
+  }
+
   _markBand(lines, center) {
     let below = lines.findIndex(l => l.line >= center);
     if (below < 0) below = lines.length;
@@ -313,6 +329,7 @@ class VirtualSpace {
       this._band = { uri: vs.uri, line: vs.line };
       this._onDidChangeInlayHints.fire();
     }
+    this._enqueue(() => this._arm(vs.uri, vs.line));
     // VS Code resolves a hint only once and then remembers it, so coming back
     // over a column would go unnoticed. A cancelled resolve is not remembered
     // (and not reported as an error): VS Code asks again on the next move.
@@ -349,6 +366,10 @@ class VirtualSpace {
       await this._removePadding(editor);
     }
 
+    // Keep the lines around the cursor with one hint per column, so they are
+    // ready before the mouse gets there.
+    if (single && this._applies(document)) this._centerBand(uri, active.line);
+
     if (e.kind !== vscode.TextEditorSelectionChangeKind.Mouse || !single || !this._applies(document)) return;
 
     if (!selection.isEmpty) {
@@ -364,8 +385,19 @@ class VirtualSpace {
     }
 
     const hover = this._hover;
-    if (!hover || hover.uri !== uri || hover.line !== active.line) return;
     const lineLength = document.lineAt(active.line).text.length;
+    if (!hover || hover.uri !== uri || hover.line !== active.line) {
+      // A click at the end of a line whose column under the mouse is not known
+      // (the hints with one per column had not come yet, or the mouse did not
+      // move over them). VS Code may draw the cursor after a hint, away from
+      // where typing goes: set it again at the end of the text so that it is
+      // drawn there. The lines around it get one hint per column for the next click.
+      if (active.character === lineLength) {
+        this._trace('click on line', active.line, 'column unknown: cursor at the end of the text');
+        editor.selection = new vscode.Selection(active, active);
+      }
+      return;
+    }
     if (active.character !== lineLength || hover.column <= lineLength) return;
 
     this._trace('click on line', active.line, 'pad', lineLength, '->', hover.column);
@@ -401,27 +433,50 @@ class VirtualSpace {
   // Puts the cursor at line:column, filling the line with blanks up to it if
   // it is shorter, and remembers the padding to take it away later.
   async _moveTo(editor, line, column) {
+    if (column > editor.document.lineAt(line).text.length && !await this._pad(editor, line, column)) return;
+    const target = new vscode.Position(line, column);
+    editor.selection = new vscode.Selection(target, target);
+  }
+
+  // Fills the line with blanks up to column and remembers the padding to take
+  // it away later. False if the edit was not applied (the document changed).
+  async _pad(editor, line, column) {
     const document = editor.document;
     const uri = document.uri.toString();
     const length = document.lineAt(line).text.length;
-    if (column > length) {
-      const before = document.version;
-      const ok = await editor.edit(
-        edit => edit.insert(new vscode.Position(line, length), ' '.repeat(column - length)),
-        { undoStopBefore: true, undoStopAfter: true }
-      );
-      if (!ok) return;
-      const prev = this._padded && this._padded.uri === uri && this._padded.line === line ? this._padded : undefined;
-      this._padded = {
-        uri, line,
-        start: prev ? Math.min(prev.start, length) : length,
-        version: document.version,
-        // Padding edits that undo takes away: only while nothing else came between.
-        undos: !prev ? 1 : prev.undos && prev.version === before ? prev.undos + 1 : 0
-      };
-    }
-    const target = new vscode.Position(line, column);
-    editor.selection = new vscode.Selection(target, target);
+    const before = document.version;
+    const ok = await editor.edit(
+      edit => edit.insert(new vscode.Position(line, length), ' '.repeat(column - length)),
+      { undoStopBefore: true, undoStopAfter: true }
+    );
+    if (!ok) return false;
+    const prev = this._padded && this._padded.uri === uri && this._padded.line === line ? this._padded : undefined;
+    this._padded = {
+      uri, line,
+      start: prev ? Math.min(prev.start, length) : length,
+      version: document.version,
+      // Padding edits that undo takes away: only while nothing else came between.
+      undos: !prev ? 1 : prev.undos && prev.version === before ? prev.undos + 1 : 0
+    };
+    return true;
+  }
+
+  // The mouse is over the free columns of a line: if the cursor is at the end of
+  // that line, put one blank after it, so that a click beyond the end moves the
+  // cursor in the document and onDidChangeTextEditorSelection reports it.
+  async _arm(uri, line) {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor || editor.document.uri.toString() !== uri || !this._applies(editor.document)) return;
+    if (editor.selections.length !== 1 || !editor.selection.isEmpty) return;
+    const active = editor.selection.active;
+    if (active.line !== line || line >= editor.document.lineCount) return;
+    const text = editor.document.lineAt(line).text;
+    if (active.character !== text.length || text.length >= this._config.maxColumn || text.includes('\t')) return;
+    this._trace('arm line', line, 'at', text.length);
+    if (!await this._pad(editor, line, text.length + 1)) return;
+    // The insertion at the cursor may have moved it: put it back before the blank.
+    const target = new vscode.Position(line, text.length);
+    if (!editor.selection.active.isEqual(target)) editor.selection = new vscode.Selection(target, target);
   }
 
   async _removePadding(editor) {

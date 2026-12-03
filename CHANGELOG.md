@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Fixed: free cursor. When the cursor was already at the end of a line, a click beyond the end of that same line drew the cursor where you clicked, but what you typed went to the end of the text. VS Code does not report that click to extensions, because the cursor stays at the same place in the document. Now, when the mouse moves over the free columns of the line the cursor is at the end of, the extension puts one blank after the cursor, so the click is seen and the line is filled up to the column clicked. The blank is taken away when you leave the line, like the rest of the padding.
+- Free cursor: the lines around the cursor now get the column hints right away, so a click beyond the end of a line near the cursor goes to the right column without first moving the mouse around. When the column under the mouse is not known yet, the cursor is put back at the end of the text, where typing goes, instead of being drawn somewhere else.
+
 ## 1.2.1
 
 - Fixed: with 1.2.0 installed, VS Code 1.149 could leave the settings of other extensions unregistered (for example, Code for IBM i failed to save connections with "code-for-ibmi.connections is not a registered configuration"). VS Code breaks on the default settings this extension gave to the DDS languages, whose ids contain a dot (`[dds.pf]`...). Bracket pair colorization is still turned off for DDS, but now the extension writes it to your user settings when a DDS source is opened, and only if you have not set it yourself.
