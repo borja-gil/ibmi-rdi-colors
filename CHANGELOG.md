@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed: with 1.2.0 installed, VS Code 1.149 could leave the settings of other extensions unregistered (for example, Code for IBM i failed to save connections with "code-for-ibmi.connections is not a registered configuration"). VS Code breaks on the default settings this extension gave to the DDS languages, whose ids contain a dot (`[dds.pf]`...). Bracket pair colorization is still turned off for DDS, but now the extension writes it to your user settings when a DDS source is opened, and only if you have not set it yourself.
+
 ## 1.2.0
 
 - New **free cursor beyond the end of the line**, as in RDi, for DDS, RPGLE/SQLRPGLE, RPG III and CL. Off by default: turn it on and off with the **Free cursor** item in the status bar or the *Toggle Free Cursor Beyond End of Line* command.
