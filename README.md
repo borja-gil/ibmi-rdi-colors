@@ -48,6 +48,40 @@ All screenshots except the first one use the **Dark Modern RDi** theme. They are
   - **RPG III (RPG/400):** the same C spec columns, plus F and I specs and `/COPY`.
   - **CL:** programming commands (underlined), `%SST`-style built-ins, operators, nested commands (`THEN(GOTO ...)`, `CMD(CALL ...)`), labels.
 - Turns off bracket pair colorization for these languages, so parentheses get the RDi color.
+- **Free cursor beyond the end of the line**, as in RDi (optional, off by default). See below.
+
+## Free cursor beyond the end of the line
+
+In RDi you can click anywhere in a line, also past its last character. VS Code puts the cursor at the end of the text instead. With the free cursor turned on:
+
+- **Click past the end of a line** and the cursor goes to the column you clicked.
+- **Up and Down arrow keys** keep the column when the next line is shorter.
+- The Right arrow key works as usual: at the end of the line it goes to the next line.
+
+It works in DDS, RPGLE/SQLRPGLE, RPG III and CL sources, with any color theme.
+
+**Turning it on and off:** click the **Free cursor** item in the status bar (shown only for these languages), or run *IBM i RDi Colors: Toggle Free Cursor Beyond End of Line* from the Command Palette. It is off until you turn it on.
+
+**How it works:** VS Code cannot put the cursor beyond the end of a line, so the line is filled with blanks up to the column. When you leave the line without typing after them, the blanks are taken away again: the line stays as it was, and a file without changes is clean again. While you are on the line the file shows as modified.
+
+**Settings**
+
+| Setting | Default | Description |
+|---|---|---|
+| `ibmiRdiColors.virtualSpace.maxColumn` | `100` | Last column you can reach beyond the end of a line. |
+| `ibmiRdiColors.virtualSpace.languages` | DDS, RPG, RPGLE and CL language ids | Languages in which the free cursor works. |
+
+**Requirements and side effects**
+
+- It finds the column under the mouse with invisible inlay hints, so `editor.inlayHints.enabled` must be on.
+- VS Code draws at most 43 characters of inlay hints per line by default, so you could only click 43 columns past the end of a line. When you turn the free cursor on, it offers to set `editor.inlayHints.maximumLength` to `0` (no limit) for these languages.
+- The two RDi themes draw inlay hints without a background. With other themes you may see gray bands to the right of the lines; to hide them, add this to your user settings. In both cases inlay hints of other extensions are also shown without their background box.
+
+  ```json
+  "workbench.colorCustomizations": {
+    "editorInlayHint.background": "#00000000"
+  }
+  ```
 
 ## Requirements
 
@@ -76,6 +110,7 @@ All screenshots except the first one use the **Dark Modern RDi** theme. They are
 
 - Dark themes only.
 - Column-based coloring assumes the standard layout of each specification. A source with shifted columns is colored wrongly, just as in RDi.
+- Free cursor: the cursor first shows for a moment at the end of the text and then moves to the column you clicked. Lines with tab characters are left out.
 - A few rarely used items have not been compared with RDi yet and keep a provisional color (blue `#569CD6` in Dark Modern RDi, orange `#F69D50` in Dark Dimmed RDi): the EQ indicator of C specs and RPGLE I and P specs.
 
 ## Building the themes
@@ -108,6 +143,15 @@ Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Develo
   - **`Dark Dimmed RDi`**: fondo gris azulado (`#22272E`) y el mismo esquema de colores de RDi en tonos más suaves, basado en la paleta Dark Dimmed de GitHub. Cansa menos la vista en sesiones largas. El resto de lenguajes usan colores al estilo de GitHub Dark Dimmed.
 - **Reglas de coloreado por columnas** que completan las gramáticas de *IBM i Languages*, para DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE en free y en formato fijo, RPG III y CL.
 - Desactiva el coloreado de paréntesis por parejas en estos lenguajes, para que salgan del color de RDi.
+- **Cursor libre más allá del final de la línea**, como en RDi (opcional, desactivado de entrada).
+
+**Cursor libre:** se activa y desactiva con **Free cursor** en la barra de estado o con el comando *IBM i RDi Colors: Toggle Free Cursor Beyond End of Line*. Con él activo:
+
+- Al pinchar más allá del final de una línea, el cursor va a la columna pulsada.
+- Las flechas arriba y abajo mantienen la columna aunque la línea siguiente sea más corta.
+- La flecha a la derecha funciona como siempre.
+
+VS Code no permite el cursor más allá del final, así que la línea se rellena con blancos hasta esa columna. Al salir de la línea sin escribir detrás, se quitan y el fichero queda como estaba. Funciona con cualquier tema. Necesita las pistas de texto (inlay hints) activadas y, para llegar a todas las columnas, `editor.inlayHints.maximumLength` a `0` (lo ofrece al activarlo). Los temas RDi dibujan esas pistas sin fondo. Con otros temas, para no ver bandas grises, añade a tus ajustes `"workbench.colorCustomizations": { "editorInlayHint.background": "#00000000" }`. La columna máxima (`ibmiRdiColors.virtualSpace.maxColumn`, 100) y los lenguajes (`ibmiRdiColors.virtualSpace.languages`) se pueden cambiar.
 
 **Requisitos:** la extensión [IBM i Languages](https://marketplace.visualstudio.com/items?itemName=barrettotte.ibmi-languages), que se instala sola como dependencia.
 

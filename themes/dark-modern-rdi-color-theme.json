@@ -747,5 +747,8 @@
         "foreground": "#FFFFFF"
       }
     }
-  ]
+  ],
+  "colors": {
+    "editorInlayHint.background": "#00000000"
+  }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- New **free cursor beyond the end of the line**, as in RDi, for DDS, RPGLE/SQLRPGLE, RPG III and CL. Off by default: turn it on and off with the **Free cursor** item in the status bar or the *Toggle Free Cursor Beyond End of Line* command.
+  - Click past the end of a line and the cursor goes to the column you clicked. The line is filled with blanks up to there, and they are taken away again when you leave the line without typing after them.
+  - The Up and Down arrow keys keep the column when the next line is shorter.
+  - New settings `ibmiRdiColors.virtualSpace.maxColumn` (last column you can reach, 100 by default) and `ibmiRdiColors.virtualSpace.languages`.
+- Both themes now draw inlay hints without a background (`editorInlayHint.background`), because the free cursor relies on invisible inlay hints.
+
 ## 1.1.0
 
 - New **Dark Dimmed RDi** color theme: the RDi color scheme in softer tones on a gray-blue background, based on GitHub's Dark Dimmed palette.

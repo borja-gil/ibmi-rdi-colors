@@ -1,10 +1,13 @@
 {
-  "description": "One entry per color theme. scripts/build-themes.ps1 writes each theme to themes/<file> from the rules in src/rdi-rules.json, replacing every color slot with the hex color the variant gives it. The color slots are named after the RDi color they stand for in Dark Modern RDi.",
+  "description": "One entry per color theme. scripts/build-themes.ps1 writes each theme to themes/<file> from the rules in src/rdi-rules.json, replacing every color slot with the hex color the variant gives it. uiColors are workbench colors copied as they are to the theme's colors (editorInlayHint.background is transparent so the free columns the extension adds beyond the end of the line do not show). The color slots are named after the RDi color they stand for in Dark Modern RDi.",
   "variants": [
     {
       "file": "dark-modern-rdi-color-theme.json",
       "name": "Dark Modern RDi",
       "include": "./dark_modern.json",
+      "uiColors": {
+        "editorInlayHint.background": "#00000000"
+      },
       "colors": {
         "white": "#FFFFFF",
         "gray": "#ADADAD",
@@ -25,6 +28,9 @@
       "file": "dark-dimmed-rdi-color-theme.json",
       "name": "Dark Dimmed RDi",
       "include": "./dark_dimmed.json",
+      "uiColors": {
+        "editorInlayHint.background": "#00000000"
+      },
       "colors": {
         "white": "#CDD9E5",
         "gray": "#909DAB",

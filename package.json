@@ -2,7 +2,7 @@
   "name": "ibmi-rdi-colors",
   "displayName": "IBM i: RDi Colors",
   "description": "Dark Modern RDi color theme: colors DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE (free and fixed format), RPG III and CL sources like the IBM Rational Developer for i (RDi) editor.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "borjagil",
   "author": { "name": "Borja Gil" },
   "repository": { "type": "git", "url": "https://github.com/borja-gil/ibmi-rdi-colors.git" },
@@ -14,7 +14,55 @@
   "categories": ["Themes", "Programming Languages"],
   "keywords": ["IBM i", "AS400", "iSeries", "RPG", "RPGLE", "SQLRPGLE", "DDS", "DSPF", "CL", "RDi", "theme"],
   "extensionDependencies": ["barrettotte.ibmi-languages"],
+  "main": "./extension/extension.js",
+  "activationEvents": [
+    "onLanguage:rpgle",
+    "onLanguage:rpg",
+    "onLanguage:cl",
+    "onLanguage:dds.pf",
+    "onLanguage:dds.lf",
+    "onLanguage:dds.dspf",
+    "onLanguage:dds.prtf",
+    "onLanguage:dds.icff"
+  ],
   "contributes": {
+    "commands": [
+      {
+        "command": "ibmiRdiColors.toggleVirtualSpace",
+        "title": "Toggle Free Cursor Beyond End of Line",
+        "category": "IBM i RDi Colors"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "up",
+        "command": "ibmiRdiColors.cursorUp",
+        "when": "ibmiRdiColors.freeCursor && editorTextFocus && !editorReadonly && !editorHasSelection && !editorHasMultipleSelections && !suggestWidgetVisible && !parameterHintsVisible && !inSnippetMode"
+      },
+      {
+        "key": "down",
+        "command": "ibmiRdiColors.cursorDown",
+        "when": "ibmiRdiColors.freeCursor && editorTextFocus && !editorReadonly && !editorHasSelection && !editorHasMultipleSelections && !suggestWidgetVisible && !parameterHintsVisible && !inSnippetMode"
+      }
+    ],
+    "configuration": {
+      "title": "IBM i: RDi Colors",
+      "properties": {
+        "ibmiRdiColors.virtualSpace.maxColumn": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "maximum": 500,
+          "markdownDescription": "Free cursor beyond the end of the line, as in RDi (off by default; turned on and off with the **Toggle Free Cursor Beyond End of Line** command or the status bar item): last column you can click beyond the end of a line. It uses invisible inlay hints: it needs `#editor.inlayHints.enabled#`, and to reach every column `#editor.inlayHints.maximumLength#` set to 0 for these languages (turning it on offers to set it)."
+        },
+        "ibmiRdiColors.virtualSpace.languages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["rpgle", "rpg", "cl", "dds.pf", "dds.lf", "dds.dspf", "dds.prtf", "dds.icff"],
+          "description": "Language ids in which you can click beyond the end of a line."
+        }
+      }
+    },
     "themes": [
       {
         "label": "Dark Modern RDi",

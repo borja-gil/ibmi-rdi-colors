@@ -119,6 +119,12 @@ foreach ($variant in $variants) {
     'include'     = $variant.include
     'tokenColors' = @($tokenColors)
   }
+  # Workbench colors (the theme's "colors"), copied as they are.
+  if ($variant.PSObject.Properties['uiColors']) {
+    $ui = [ordered]@{}
+    foreach ($p in $variant.uiColors.PSObject.Properties) { $ui[$p.Name] = $p.Value }
+    $theme['colors'] = $ui
+  }
   $text = (Format-Json $theme 0) + "`n"
   $path = Join-Path $root ('themes/' + $variant.file)
 
