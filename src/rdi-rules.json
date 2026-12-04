@@ -166,7 +166,8 @@
     "name": "RPGLE - comments",
     "scope": [
       "comment.line.rpgle",
-      "comment.block.rpgle"
+      "comment.block.rpgle",
+      "comment.block.line.rpgle"
     ],
     "settings": {
       "color": "salmon",

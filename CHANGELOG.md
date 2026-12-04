@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3
+
+- Fixed: RPGLE fixed format. The comment area in positions 81-100 (change marks such as `//F5781` after the code) was drawn in the base theme's gray instead of salmon. The language grammar scopes it as `comment.block.line.rpgle.fixed`, which the comment rule did not cover.
+
 ## 1.2.2
 
 - Fixed: free cursor. When the cursor was already at the end of a line, a click beyond the end of that same line drew the cursor where you clicked, but what you typed went to the end of the text. VS Code does not report that click to extensions, because the cursor stays at the same place in the document. Now, when the mouse moves over the free columns of the line the cursor is at the end of, the extension puts one blank after the cursor, so the click is seen and the line is filled up to the column clicked. The blank is taken away when you leave the line, like the rest of the padding.
