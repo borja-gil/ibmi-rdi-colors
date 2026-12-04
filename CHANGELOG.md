@@ -6,7 +6,7 @@
 
 ## 1.2.3
 
-- Fixed: RPGLE fixed format. The comment area in positions 81-100 (change marks such as `//F5781` after the code) was drawn in the base theme's gray instead of salmon. The language grammar scopes it as `comment.block.line.rpgle.fixed`, which the comment rule did not cover.
+- Fixed: RPGLE fixed format. The comment area in positions 81-100 (change marks such as `//comment` after the code) was drawn in the base theme's gray instead of salmon. The language grammar scopes it as `comment.block.line.rpgle.fixed`, which the comment rule did not cover.
 
 ## 1.2.2
 
