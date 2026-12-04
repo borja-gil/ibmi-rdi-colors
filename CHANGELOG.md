@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4
+
+- New: record formats for DDS sources (PF, LF, DSPF, PRTF, ICFF). The breadcrumbs above the editor show the record format and field the cursor is in, as they show the subroutine in RPGLE. The Outline view lists the record formats with their fields, keys and join specs (fields with length, type, usage and line/position), `Ctrl+Shift+O` jumps to them, and sticky scroll keeps the record format name at the top while you scroll through it. Constants end the field before them, so the breadcrumbs do not show a field while the cursor is on a constant.
+
 ## 1.2.3
 
 - Fixed: RPGLE fixed format. The comment area in positions 81-100 (change marks such as `//F5781` after the code) was drawn in the base theme's gray instead of salmon. The language grammar scopes it as `comment.block.line.rpgle.fixed`, which the comment rule did not cover.

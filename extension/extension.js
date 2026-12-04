@@ -2,6 +2,7 @@
 
 const vscode = require('vscode');
 const { VirtualSpace } = require('./virtualSpace');
+const { registerDdsSymbols } = require('./ddsSymbols');
 
 // DDS language ids carry a dot (dds.pf...). VS Code 1.149 breaks when an
 // extension contributes configurationDefaults for an override key with a dot
@@ -26,6 +27,7 @@ async function turnOffDdsBracketColors() {
 
 function activate(context) {
   new VirtualSpace().activate(context);
+  registerDdsSymbols(context);
   turnOffDdsBracketColors();
 }
 

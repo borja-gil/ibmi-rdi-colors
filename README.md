@@ -49,6 +49,7 @@ All screenshots except the first one use the **Dark Modern RDi** theme. They are
   - **CL:** programming commands (underlined), `%SST`-style built-ins, operators, nested commands (`THEN(GOTO ...)`, `CMD(CALL ...)`), labels.
 - Turns off bracket pair colorization for these languages, so parentheses get the RDi color.
 - **Free cursor beyond the end of the line**, as in RDi (optional, off by default). See below.
+- **Record formats in the breadcrumbs, Outline and sticky scroll** for DDS (PF, LF, DSPF, PRTF): the breadcrumbs above the editor show the record format and field the cursor is in, the Outline view lists each record format with its fields and keys (with length, type, usage and line/position), and `Ctrl+Shift+O` jumps to any of them.
 
 ## Free cursor beyond the end of the line
 
@@ -144,6 +145,7 @@ Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Develo
 - **Reglas de coloreado por columnas** que completan las gramáticas de *IBM i Languages*, para DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE en free y en formato fijo, RPG III y CL.
 - Desactiva el coloreado de paréntesis por parejas en estos lenguajes, para que salgan del color de RDi.
 - **Cursor libre más allá del final de la línea**, como en RDi (opcional, desactivado de entrada).
+- **Formatos de registro en el camino de migas, el Esquema y el scroll fijo** para DDS (PF, LF, DSPF, PRTF): arriba del editor se ve el formato y el campo en el que está el cursor, el panel Esquema lista cada formato con sus campos y claves (longitud, tipo, uso y línea/posición) y `Ctrl+Shift+O` salta a cualquiera de ellos.
 
 **Cursor libre:** se activa y desactiva con **Free cursor** en la barra de estado o con el comando *IBM i RDi Colors: Toggle Free Cursor Beyond End of Line*. Con él activo:
 
