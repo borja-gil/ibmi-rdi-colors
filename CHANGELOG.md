@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.6
+
+- Fixed: RDi Outline. Clicking an item while the editor group is locked opened a new, empty-looking group to the right. The view now goes to the line in the editor that already shows the source.
+
 ## 1.2.5
 
 - New **RDi Outline** view in the Explorer for RPG sources (RPGLE, SQLRPGLE, RPG III), grouped as the Outline view of RDi: global definitions (files, data structures with subfields, fields, constants, prototypes, indicators with the lines that use them, key lists, parameter lists), main procedure (parameters and subroutines, each with the subroutines it calls) and procedures. Click an item to go to its line; the view selects the subroutine or procedure the cursor is in, and sorts by name (as RDi) or by position. Texts in Spanish when VS Code is in Spanish.

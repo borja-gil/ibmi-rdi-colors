@@ -261,7 +261,13 @@ function registerRpgOutline(context) {
       if (e.affectsConfiguration(`ibmiRdiColors.${SORT_SETTING}`)) refresh(vscode.window.activeTextEditor);
     }),
     vscode.commands.registerCommand('ibmiRdiColors.rpgOutline.reveal', async (uri, line, column) => {
-      const editor = await vscode.window.showTextDocument(uri, { preserveFocus: false });
+      // Reuse the editor already showing the source, in its own group: with no group given,
+      // a locked group makes VS Code open the source in a new, empty-looking group.
+      const key = uri.toString();
+      const shown = vscode.window.visibleTextEditors.find((e) => e.document.uri.toString() === key);
+      const editor = shown
+        ? await vscode.window.showTextDocument(shown.document, { viewColumn: shown.viewColumn, preserveFocus: false })
+        : await vscode.window.showTextDocument(uri, { preserveFocus: false });
       const position = new vscode.Position(line, column || 0);
       editor.selection = new vscode.Selection(position, position);
       editor.revealRange(new vscode.Range(position, position), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
