@@ -24,6 +24,12 @@
 // a file that was not dirty becomes clean again); otherwise the trailing blanks
 // it left are deleted.
 //
+// Ctrl+Alt+Up/Down (VS Code's add cursor above/below, for typing on several
+// lines at once) keep the column too: VS Code adds the cursor at the end of a
+// shorter line, and the extension then pads that line and moves the cursor to
+// the column (see _alignAddedCursors). Each padded line is cleaned up when it
+// no longer has a cursor.
+//
 // It is off by default: the toggle command or the status bar item turn it on.
 // The switch is kept in the extension's own storage (globalState), not in the
 // settings, so it does not depend on VS Code registering the extension's settings
@@ -53,7 +59,8 @@ class VirtualSpace {
     this._hover = undefined;      // { uri, line, column } under the mouse
     this._band = undefined;       // { uri, line } center of the lines with one hint per column
     this._skipLines = undefined;  // { uri, lines } lines left without hints once after an edit
-    this._padded = undefined;     // { uri, line, start, version, undos } line we padded
+    this._padded = undefined;     // { uri, lines: Map line -> start, version, undos } lines we padded
+    this._lastCursors = undefined; // { editor, selections } at the last selection change
     this._queue = Promise.resolve();
     this._registration = undefined;
     this._log = undefined;
@@ -337,7 +344,9 @@ class VirtualSpace {
   }
 
   _onDidChange(e) {
-    if (!e.contentChanges.length || !this._applies(e.document)) return;
+    if (!e.contentChanges.length) return;
+    this._shiftPadded(e);
+    if (!this._applies(e.document)) return;
     const editor = vscode.window.visibleTextEditors.find(ed => ed.document === e.document);
     if (!editor) return;
     // The cursor may still be where it was before the change: take both lines.
@@ -346,6 +355,27 @@ class VirtualSpace {
       lines.add(c.range.start.line + c.text.split('\n').length - 1);
     }
     this._skipLines = { uri: e.document.uri.toString(), lines };
+  }
+
+  // Lines added or deleted above a padded line move it: keep its number right.
+  // A padded line joined to the one before it is forgotten.
+  _shiftPadded(e) {
+    const padded = this._padded;
+    if (!padded || padded.uri !== e.document.uri.toString()) return;
+    const moved = new Map();
+    for (const [line, start] of padded.lines) {
+      let target = line;
+      let keep = true;
+      for (const c of e.contentChanges) {
+        if (c.range.end.line < line) {
+          target += c.text.split('\n').length - 1 - (c.range.end.line - c.range.start.line);
+        } else if (c.range.start.line < line) {
+          keep = false;
+        }
+      }
+      if (keep) moved.set(target, start);
+    }
+    padded.lines = moved;
   }
 
   // --- selection: pad on click, clean up on leaving the line ---------------
@@ -362,8 +392,19 @@ class VirtualSpace {
     const active = selection.active;
     const single = editor.selections.length === 1;
 
-    if (this._padded && this._padded.uri === uri && (!single || active.line !== this._padded.line)) {
-      await this._removePadding(editor);
+    // Padded lines that no longer have a cursor.
+    if (this._padded && this._padded.uri === uri) {
+      const cursorLines = new Set(editor.selections.map(s => s.active.line));
+      const leaving = [...this._padded.lines.keys()].filter(line => !cursorLines.has(line));
+      if (leaving.length) await this._removePadding(editor, leaving);
+    }
+
+    // Cursors added from the keyboard (Ctrl+Alt+Up/Down) on shorter lines.
+    const prev = this._lastCursors && this._lastCursors.editor === editor ? this._lastCursors.selections : undefined;
+    this._lastCursors = { editor, selections: e.selections };
+    if (prev && e.kind === vscode.TextEditorSelectionChangeKind.Keyboard && this._applies(document) &&
+        await this._alignAddedCursors(editor, prev, e.selections)) {
+      return;
     }
 
     // Keep the lines around the cursor with one hint per column, so they are
@@ -377,8 +418,9 @@ class VirtualSpace {
       // padded: VS Code selects from where the text ended to the mouse, over
       // the blanks just added. Make it the cursor at the mouse again.
       const padded = this._padded;
-      if (padded && padded.uri === uri && selection.isSingleLine && selection.start.line === padded.line &&
-          selection.start.character >= padded.start && document.getText(selection).trim() === '') {
+      const start = padded && padded.uri === uri ? padded.lines.get(selection.start.line) : undefined;
+      if (start !== undefined && selection.isSingleLine &&
+          selection.start.character >= start && document.getText(selection).trim() === '') {
         editor.selection = new vscode.Selection(active, active);
       }
       return;
@@ -418,9 +460,51 @@ class VirtualSpace {
       return vscode.commands.executeCommand(delta < 0 ? 'cursorUp' : 'cursorDown');
     }
     const uri = editor.document.uri.toString();
-    if (this._padded && this._padded.uri === uri && this._padded.line !== line) await this._removePadding(editor);
+    if (this._padded && this._padded.uri === uri) {
+      await this._removePadding(editor, [...this._padded.lines.keys()].filter(l => l !== line));
+    }
     await this._moveTo(editor, line, active.character);
     editor.revealRange(new vscode.Range(line, active.character, line, active.character));
+  }
+
+  // Ctrl+Alt+Up/Down (VS Code's add cursor above/below) put the new cursor at
+  // the end of a shorter line. When the keyboard only added cursors, each one
+  // that went to the end of its line is moved to the column of the cursor next
+  // to it (the line above or below), padding the line with blanks up to it.
+  // This works whatever keys the commands are bound to. True if it moved any.
+  async _alignAddedCursors(editor, prev, now) {
+    if (now.length <= prev.length || now.some(s => !s.isEmpty) || prev.some(s => !s.isEmpty)) return false;
+    if (!prev.every(p => now.some(s => s.active.isEqual(p.active)))) return false;
+    // More keys may have come since this event: only act on what is still there.
+    const current = editor.selections;
+    if (current.length !== now.length || current.some((s, i) => !s.isEqual(now[i]))) return false;
+    const document = editor.document;
+    const targets = new Map(); // index in now -> column
+    const columns = new Map(); // line -> column it is padded up to
+    now.forEach((s, i) => {
+      if (prev.some(p => p.active.isEqual(s.active))) return;
+      const { line, character } = s.active;
+      const text = document.lineAt(line).text;
+      if (character !== text.length || text.includes('\t')) return;
+      let column = 0;
+      for (const p of prev) {
+        if (Math.abs(p.active.line - line) === 1 && !document.lineAt(p.active.line).text.includes('\t')) {
+          column = Math.max(column, p.active.character);
+        }
+      }
+      if (column <= character || column > this._config.maxColumn) return;
+      targets.set(i, column);
+      columns.set(line, Math.max(columns.get(line) || 0, column));
+    });
+    if (!targets.size) return false;
+    this._trace('align added cursors', [...targets].map(([i, c]) => `${now[i].active.line}:${c}`).join(' '));
+    if (!await this._pad(editor, columns)) return false;
+    editor.selections = now.map((s, i) => {
+      if (!targets.has(i)) return s;
+      const target = new vscode.Position(s.active.line, targets.get(i));
+      return new vscode.Selection(target, target);
+    });
+    return true;
   }
 
   // The active editor if the arrow keys apply to it: one empty cursor.
@@ -433,27 +517,35 @@ class VirtualSpace {
   // Puts the cursor at line:column, filling the line with blanks up to it if
   // it is shorter, and remembers the padding to take it away later.
   async _moveTo(editor, line, column) {
-    if (column > editor.document.lineAt(line).text.length && !await this._pad(editor, line, column)) return;
+    if (column > editor.document.lineAt(line).text.length && !await this._pad(editor, new Map([[line, column]]))) return;
     const target = new vscode.Position(line, column);
     editor.selection = new vscode.Selection(target, target);
   }
 
-  // Fills the line with blanks up to column and remembers the padding to take
-  // it away later. False if the edit was not applied (the document changed).
-  async _pad(editor, line, column) {
+  // Fills each line with blanks up to its column (Map line -> column), in one
+  // edit, and remembers the padding to take it away later. False if the edit
+  // was not applied (the document changed).
+  async _pad(editor, columns) {
     const document = editor.document;
     const uri = document.uri.toString();
-    const length = document.lineAt(line).text.length;
+    const lengths = new Map();
+    for (const [line, column] of columns) {
+      const length = document.lineAt(line).text.length;
+      if (column > length) lengths.set(line, length);
+    }
+    if (!lengths.size) return true;
     const before = document.version;
     const ok = await editor.edit(
-      edit => edit.insert(new vscode.Position(line, length), ' '.repeat(column - length)),
+      edit => lengths.forEach((length, line) =>
+        edit.insert(new vscode.Position(line, length), ' '.repeat(columns.get(line) - length))),
       { undoStopBefore: true, undoStopAfter: true }
     );
     if (!ok) return false;
-    const prev = this._padded && this._padded.uri === uri && this._padded.line === line ? this._padded : undefined;
+    const prev = this._padded && this._padded.uri === uri ? this._padded : undefined;
+    const lines = prev ? prev.lines : new Map();
+    lengths.forEach((length, line) => lines.set(line, lines.has(line) ? Math.min(lines.get(line), length) : length));
     this._padded = {
-      uri, line,
-      start: prev ? Math.min(prev.start, length) : length,
+      uri, lines,
       version: document.version,
       // Padding edits that undo takes away: only while nothing else came between.
       undos: !prev ? 1 : prev.undos && prev.version === before ? prev.undos + 1 : 0
@@ -473,39 +565,56 @@ class VirtualSpace {
     const text = editor.document.lineAt(line).text;
     if (active.character !== text.length || text.length >= this._config.maxColumn || text.includes('\t')) return;
     this._trace('arm line', line, 'at', text.length);
-    if (!await this._pad(editor, line, text.length + 1)) return;
+    if (!await this._pad(editor, new Map([[line, text.length + 1]]))) return;
     // The insertion at the cursor may have moved it: put it back before the blank.
     const target = new vscode.Position(line, text.length);
     if (!editor.selection.active.isEqual(target)) editor.selection = new vscode.Selection(target, target);
   }
 
-  async _removePadding(editor) {
+  // Takes the padding away from the given lines (all of them if none given).
+  async _removePadding(editor, lines) {
     const padded = this._padded;
-    this._padded = undefined;
+    if (!padded) return;
+    const leaving = lines ? lines.filter(line => padded.lines.has(line)) : [...padded.lines.keys()];
+    if (!leaving.length) return;
     const document = editor.document;
-    if (padded.line >= document.lineCount) return;
+    const all = leaving.length === padded.lines.size;
+    const entries = leaving.map(line => [line, padded.lines.get(line)]);
 
-    if (padded.undos && document.version === padded.version && editor === vscode.window.activeTextEditor) {
-      // Nothing changed since the padding: undo it, so the file is as it was
-      // (clean again if it was clean), and keep the cursor where it went.
-      const selections = editor.selections;
-      for (let i = 0; i < padded.undos; i++) await vscode.commands.executeCommand('undo');
-      editor.selections = selections;
-      return;
+    if (all) {
+      this._padded = undefined;
+      if (padded.undos && document.version === padded.version && editor === vscode.window.activeTextEditor) {
+        // Nothing changed since the padding: undo it, so the file is as it was
+        // (clean again if it was clean), and keep the cursors where they went.
+        const selections = editor.selections;
+        for (let i = 0; i < padded.undos; i++) await vscode.commands.executeCommand('undo');
+        editor.selections = selections;
+        return;
+      }
+    } else {
+      // Some padded lines keep a cursor: delete the blanks of the others, so
+      // undo can no longer take the padding away cleanly.
+      leaving.forEach(line => padded.lines.delete(line));
+      padded.undos = 0;
     }
 
-    const range = this._trailingPadding(document, padded);
-    if (range) {
-      await editor.edit(edit => edit.delete(range), { undoStopBefore: false, undoStopAfter: true });
+    const ranges = this._paddingRanges(document, entries);
+    if (ranges.length) {
+      await editor.edit(edit => ranges.forEach(range => edit.delete(range)), { undoStopBefore: false, undoStopAfter: true });
     }
   }
 
-  // Blanks at the end of the padded line, from where the padding started.
-  _trailingPadding(document, padded) {
-    if (padded.line >= document.lineCount) return undefined;
-    const text = document.lineAt(padded.line).text;
-    const from = Math.max(padded.start, text.trimEnd().length);
-    return from < text.length ? new vscode.Range(padded.line, from, padded.line, text.length) : undefined;
+  // Blanks at the end of each padded line ([line, start] pairs), from where
+  // its padding started.
+  _paddingRanges(document, entries) {
+    const ranges = [];
+    for (const [line, start] of entries) {
+      if (line >= document.lineCount) continue;
+      const text = document.lineAt(line).text;
+      const from = Math.max(start, text.trimEnd().length);
+      if (from < text.length) ranges.push(new vscode.Range(line, from, line, text.length));
+    }
+    return ranges;
   }
 
   async _leaveOtherEditor() {
@@ -515,10 +624,10 @@ class VirtualSpace {
     if (active && active.document.uri.toString() === padded.uri) return;
     this._padded = undefined;
     const document = vscode.workspace.textDocuments.find(d => d.uri.toString() === padded.uri);
-    const range = document && this._trailingPadding(document, padded);
-    if (range) {
+    const ranges = document ? this._paddingRanges(document, padded.lines) : [];
+    if (ranges.length) {
       const edit = new vscode.WorkspaceEdit();
-      edit.delete(document.uri, range);
+      ranges.forEach(range => edit.delete(document.uri, range));
       await vscode.workspace.applyEdit(edit);
     }
   }
@@ -526,8 +635,8 @@ class VirtualSpace {
   _onWillSave(e) {
     const padded = this._padded;
     if (!padded || padded.uri !== e.document.uri.toString()) return;
-    const range = this._trailingPadding(e.document, padded);
-    if (range) e.waitUntil(Promise.resolve([vscode.TextEdit.delete(range)]));
+    const ranges = this._paddingRanges(e.document, padded.lines);
+    if (ranges.length) e.waitUntil(Promise.resolve(ranges.map(range => vscode.TextEdit.delete(range))));
   }
 }
 

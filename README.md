@@ -72,6 +72,7 @@ In RDi you can click anywhere in a line, also past its last character. VS Code p
 
 - **Click past the end of a line** and the cursor goes to the column you clicked.
 - **Up and Down arrow keys** keep the column when the next line is shorter.
+- **Ctrl+Alt+Up / Ctrl+Alt+Down** (add a cursor above or below, to type on several lines at once) keep the column too, also on shorter lines.
 - The Right arrow key works as usual: at the end of the line it goes to the next line.
 
 It works in DDS, RPGLE/SQLRPGLE, RPG III and CL sources, with any color theme.
@@ -167,6 +168,7 @@ Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Develo
 
 - Al pinchar más allá del final de una línea, el cursor va a la columna pulsada.
 - Las flechas arriba y abajo mantienen la columna aunque la línea siguiente sea más corta.
+- **Ctrl+Alt+flecha arriba / abajo** (añadir un cursor encima o debajo, para escribir en varias líneas a la vez) también mantienen la columna en las líneas más cortas.
 - La flecha a la derecha funciona como siempre.
 
 VS Code no permite el cursor más allá del final, así que la línea se rellena con blancos hasta esa columna. Al salir de la línea sin escribir detrás, se quitan y el fichero queda como estaba. Funciona con cualquier tema. Necesita las pistas de texto (inlay hints) activadas y, para llegar a todas las columnas, `editor.inlayHints.maximumLength` a `0` (lo ofrece al activarlo). Los temas RDi dibujan esas pistas sin fondo. Con otros temas, para no ver bandas grises, añade a tus ajustes `"workbench.colorCustomizations": { "editorInlayHint.background": "#00000000" }`. La columna máxima (`ibmiRdiColors.virtualSpace.maxColumn`, 100) y los lenguajes (`ibmiRdiColors.virtualSpace.languages`) se pueden cambiar.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.7
+
+- Free cursor: **Ctrl+Alt+Up / Ctrl+Alt+Down** (add a cursor above or below, to type on several lines at once) now keep the column. Before, a new cursor on a shorter line went to the end of its text, as if the free cursor were off. Shorter lines are filled with blanks up to the column, and each line is cleaned up when it no longer has a cursor and nothing was typed after the blanks (for example after Esc).
+
 ## 1.2.6
 
 - Fixed: RDi Outline. Clicking an item while the editor group is locked opened a new, empty-looking group to the right. The view now goes to the line in the editor that already shows the source.
