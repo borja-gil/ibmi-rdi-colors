@@ -1,0 +1,7 @@
+{
+  "rpgOutline.name": "RDi Outline",
+  "rpgOutline.sortByName": "Sort by Name",
+  "rpgOutline.sortByPosition": "Sort by Position",
+  "rpgOutline.refresh": "Refresh RDi Outline",
+  "rpgOutline.sortByName.description": "**RDi Outline** view: sort files, fields, subroutines... by name, as RDi does. Off: in the order of the source."
+}

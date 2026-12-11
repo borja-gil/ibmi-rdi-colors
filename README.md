@@ -50,6 +50,21 @@ All screenshots except the first one use the **Dark Modern RDi** theme. They are
 - Turns off bracket pair colorization for these languages, so parentheses get the RDi color.
 - **Free cursor beyond the end of the line**, as in RDi (optional, off by default). See below.
 - **Record formats in the breadcrumbs, Outline and sticky scroll** for DDS (PF, LF, DSPF, PRTF): the breadcrumbs above the editor show the record format and field the cursor is in, the Outline view lists each record format with its fields and keys (with length, type, usage and line/position), and `Ctrl+Shift+O` jumps to any of them.
+- **RDi Outline view** for RPG sources (RPGLE, SQLRPGLE, RPG III). See below.
+
+## RDi Outline view
+
+A view in the Explorer, **RDi Outline**, that shows the RPG source in the active editor grouped as the Outline view of RDi does:
+
+- **Global definitions:** files, data structures (with their subfields), fields (also those defined in calculation specs with a length), constants, prototypes, indicators (with every line that uses them), key lists and parameter lists (with their key fields and parameters).
+- **Main procedure:** parameters (`*ENTRY PLIST` or the main procedure interface) and subroutines. Each subroutine lists the subroutines it calls (`EXSR`, `CASxx`).
+- **Procedures:** each one with its parameters and subroutines.
+
+It reads free and fixed format RPGLE and RPG III. Click an item to go to its line. The view selects the subroutine or procedure the cursor is in, and you can type in it to filter. The buttons in its title sort by name (as RDi, the default) or by position in the source, and collapse everything. You can drag the view to the secondary side bar to keep it in sight. Its texts are in Spanish when VS Code is in Spanish.
+
+| Setting | Default | Description |
+|---|---|---|
+| `ibmiRdiColors.rpgOutline.sortByName` | `true` | Sort by name; off, in the order of the source. |
 
 ## Free cursor beyond the end of the line
 
@@ -146,6 +161,7 @@ Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Develo
 - Desactiva el coloreado de paréntesis por parejas en estos lenguajes, para que salgan del color de RDi.
 - **Cursor libre más allá del final de la línea**, como en RDi (opcional, desactivado de entrada).
 - **Formatos de registro en el camino de migas, el Esquema y el scroll fijo** para DDS (PF, LF, DSPF, PRTF): arriba del editor se ve el formato y el campo en el que está el cursor, el panel Esquema lista cada formato con sus campos y claves (longitud, tipo, uso y línea/posición) y `Ctrl+Shift+O` salta a cualquiera de ellos.
+- **Vista Esquema RDi** para fuentes RPG (RPGLE, SQLRPGLE y RPG III): en el Explorador, el fuente agrupado como en el Esquema de RDi. *Definiciones globales* (archivos, estructuras de datos con sus subcampos, campos, también los definidos en las C con longitud, constantes, prototipos, indicadores con cada línea en que se usan, listas de claves y de parámetros), *Procedimiento principal* (parámetros y subrutinas, cada una con las subrutinas a las que llama) y *Procedimientos*. Al pinchar un elemento va a su línea, se marca la subrutina en la que está el cursor, se puede filtrar escribiendo y se ordena por nombre, como RDi, o por posición (`ibmiRdiColors.rpgOutline.sortByName`).
 
 **Cursor libre:** se activa y desactiva con **Free cursor** en la barra de estado o con el comando *IBM i RDi Colors: Toggle Free Cursor Beyond End of Line*. Con él activo:
 

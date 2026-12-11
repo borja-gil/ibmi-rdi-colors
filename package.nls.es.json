@@ -1,0 +1,7 @@
+{
+  "rpgOutline.name": "Esquema RDi",
+  "rpgOutline.sortByName": "Ordenar por nombre",
+  "rpgOutline.sortByPosition": "Ordenar por posición",
+  "rpgOutline.refresh": "Actualizar Esquema RDi",
+  "rpgOutline.sortByName.description": "Vista **Esquema RDi**: ordena archivos, campos, subrutinas... por nombre, como RDi. Desactivado: en el orden del fuente."
+}

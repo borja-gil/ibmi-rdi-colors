@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5
+
+- New **RDi Outline** view in the Explorer for RPG sources (RPGLE, SQLRPGLE, RPG III), grouped as the Outline view of RDi: global definitions (files, data structures with subfields, fields, constants, prototypes, indicators with the lines that use them, key lists, parameter lists), main procedure (parameters and subroutines, each with the subroutines it calls) and procedures. Click an item to go to its line; the view selects the subroutine or procedure the cursor is in, and sorts by name (as RDi) or by position. Texts in Spanish when VS Code is in Spanish.
+
 ## 1.2.4
 
 - New: record formats for DDS sources (PF, LF, DSPF, PRTF, ICFF). The breadcrumbs above the editor show the record format and field the cursor is in, as they show the subroutine in RPGLE. The Outline view lists the record formats with their fields, keys and join specs (fields with length, type, usage and line/position), `Ctrl+Shift+O` jumps to them, and sticky scroll keeps the record format name at the top while you scroll through it. Constants end the field before them, so the breadcrumbs do not show a field while the cursor is on a constant.
