@@ -7,8 +7,16 @@ This extension includes the following files from Visual Studio Code
   themes/dark_plus.json
   themes/dark_vs.json
 
-They are used unmodified as the base of the "Dark Modern RDi" color theme,
-under the following license:
+They are used unmodified as the base of the "Dark Modern RDi" color theme.
+
+The repository also holds, unmodified, src/vscode-themes/light_modern.json,
+light_plus.json and light_vs.json from the same folder. They are not part of
+the extension package: scripts/build-themes.ps1 copies their workbench colors
+into the "Light Modern RDi Dimmed" and "Light Modern RDi Dark" color themes,
+and the editor and token colors of themes/dark_modern.json, themes/dark_plus.json
+and themes/dark_vs.json into "Light Modern RDi Dark".
+
+All these files are distributed under the following license:
 
 -------------------------------------------------------------------------------
 MIT License
@@ -37,8 +45,9 @@ SOFTWARE.
 -------------------------------------------------------------------------------
 
 The colors of the "Dark Dimmed RDi" color theme and of its base theme
-(themes/dark_dimmed.json) are taken from the "dark dimmed" color palette of
-GitHub's Primer design system (https://github.com/primer/primitives). No files
+(themes/dark_dimmed.json), also used in the editor of "Light Modern RDi Dimmed",
+are taken from the "dark dimmed" color palette of GitHub's Primer design
+system (https://github.com/primer/primitives). No files
 from that project are included. Primer is distributed under the following
 license:
 

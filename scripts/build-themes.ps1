@@ -3,6 +3,10 @@
   Generates the color themes in themes/ from src/rdi-rules.json and src/variants.json.
 
 .DESCRIPTION
+  A variant with "uiFrom" and "editorFrom" instead of "include" is a light
+  theme with a dark editor: workbench colors from uiFrom, editor colors and
+  token colors from editorFrom, all written into the theme (no include).
+
   src/rdi-rules.json holds the IBM i token rules. Each rule names a color slot
   ("settings": { "color": "cyan" }) instead of a hex color. src/variants.json
   gives, for every theme, its name, the base theme it includes and the hex color
@@ -84,6 +88,33 @@ function Format-Json([object]$Value, [int]$Level) {
   throw "Unsupported value in JSON: $Value"
 }
 
+# Reads a theme and the themes it includes. Returns its colors (included first,
+# then its own), tokenColors (in the same order) and semantic token settings.
+function Resolve-Theme([string]$Path) {
+  $json = Read-JsonFile $Path
+  $out = @{ colors = [ordered]@{}; tokenColors = @(); semanticHighlighting = $null; semanticTokenColors = $null }
+  if ($json.PSObject.Properties['include']) {
+    $base = Resolve-Theme (Join-Path (Split-Path -Parent $Path) $json.include)
+    $out.colors = $base.colors
+    $out.tokenColors = $base.tokenColors
+    $out.semanticHighlighting = $base.semanticHighlighting
+    $out.semanticTokenColors = $base.semanticTokenColors
+  }
+  if ($json.PSObject.Properties['colors']) {
+    foreach ($p in $json.colors.PSObject.Properties) { $out.colors[$p.Name] = $p.Value }
+  }
+  if ($json.PSObject.Properties['tokenColors']) { $out.tokenColors = @($out.tokenColors) + @($json.tokenColors) }
+  if ($json.PSObject.Properties['semanticHighlighting']) { $out.semanticHighlighting = $json.semanticHighlighting }
+  if ($json.PSObject.Properties['semanticTokenColors']) { $out.semanticTokenColors = $json.semanticTokenColors }
+  return $out
+}
+
+# Colors of the editor area: in a light theme with a dark editor ("uiFrom" +
+# "editorFrom") they come from the dark theme, everything else from the light one.
+function Test-EditorColor([string]$Key) {
+  return ($Key -match '^(editor|minimap|diffEditor|peekView)') -and ($Key -notmatch '^editorGroup')
+}
+
 $rules = Read-JsonFile (Join-Path $root 'src/rdi-rules.json')
 $variants = (Read-JsonFile (Join-Path $root 'src/variants.json')).variants
 
@@ -113,18 +144,36 @@ foreach ($variant in $variants) {
     $out
   }
 
-  $theme = [ordered]@{
-    '$schema'     = 'vscode://schemas/color-theme'
-    'name'        = $variant.name
-    'include'     = $variant.include
-    'tokenColors' = @($tokenColors)
+  $ui = [ordered]@{}
+  if ($variant.PSObject.Properties['uiFrom']) {
+    # Light theme with a dark editor: no include. The workbench colors of uiFrom without its
+    # editor colors, the editor colors and token colors of editorFrom, then the IBM i rules.
+    $light = Resolve-Theme (Join-Path $root $variant.uiFrom)
+    $dark = Resolve-Theme (Join-Path $root $variant.editorFrom)
+    foreach ($k in $light.colors.Keys) { if (-not (Test-EditorColor $k)) { $ui[$k] = $light.colors[$k] } }
+    foreach ($k in $dark.colors.Keys) { if (Test-EditorColor $k) { $ui[$k] = $dark.colors[$k] } }
+    $theme = [ordered]@{
+      '$schema'     = 'vscode://schemas/color-theme'
+      'name'        = $variant.name
+      'type'        = 'light'
+      'tokenColors' = @($dark.tokenColors) + @($tokenColors)
+    }
+    if ($null -ne $dark.semanticHighlighting) { $theme['semanticHighlighting'] = $dark.semanticHighlighting }
+    if ($null -ne $dark.semanticTokenColors) { $theme['semanticTokenColors'] = $dark.semanticTokenColors }
+  }
+  else {
+    $theme = [ordered]@{
+      '$schema'     = 'vscode://schemas/color-theme'
+      'name'        = $variant.name
+      'include'     = $variant.include
+      'tokenColors' = @($tokenColors)
+    }
   }
   # Workbench colors (the theme's "colors"), copied as they are.
   if ($variant.PSObject.Properties['uiColors']) {
-    $ui = [ordered]@{}
     foreach ($p in $variant.uiColors.PSObject.Properties) { $ui[$p.Name] = $p.Value }
-    $theme['colors'] = $ui
   }
+  if ($ui.Count) { $theme['colors'] = $ui }
   $text = (Format-Json $theme 0) + "`n"
   $path = Join-Path $root ('themes/' + $variant.file)
 

@@ -3,5 +3,6 @@
   "rpgOutline.sortByName": "Sort by Name",
   "rpgOutline.sortByPosition": "Sort by Position",
   "rpgOutline.refresh": "Refresh RDi Outline",
-  "rpgOutline.sortByName.description": "**RDi Outline** view: sort files, fields, subroutines... by name, as RDi does. Off: in the order of the source."
+  "rpgOutline.sortByName.description": "**RDi Outline** view: sort files, fields, subroutines... by name, as RDi does. Off: in the order of the source.",
+  "claudeCodeLightPanel.description": "With the **Light Modern RDi Dark** and **Light Modern RDi Dimmed** themes, the Claude Code panel draws code blocks, tool calls and diffs on the dark editor background with dark text. On: a few lines of CSS are added to the installed Claude Code extension so that its panel uses light code blocks with these themes (added again after each Claude Code update, taken away with other themes or when this extension is uninstalled). Takes effect after reloading the window."
 }

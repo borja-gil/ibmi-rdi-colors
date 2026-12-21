@@ -1,0 +1,1529 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Light Modern RDi Dark",
+  "type": "light",
+  "tokenColors": [
+    {
+      "scope": [
+        "meta.embedded",
+        "source.groovy.embedded",
+        "string meta.image.inline.markdown",
+        "variable.legacy.builtin.python"
+      ],
+      "settings": {
+        "foreground": "#D4D4D4"
+      }
+    },
+    {
+      "scope": "emphasis",
+      "settings": {
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": "strong",
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "header",
+      "settings": {
+        "foreground": "#000080"
+      }
+    },
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#6A9955"
+      }
+    },
+    {
+      "scope": "constant.language",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "variable.other.enummember",
+        "keyword.operator.plus.exponent",
+        "keyword.operator.minus.exponent"
+      ],
+      "settings": {
+        "foreground": "#b5cea8"
+      }
+    },
+    {
+      "scope": "constant.regexp",
+      "settings": {
+        "foreground": "#646695"
+      }
+    },
+    {
+      "scope": "entity.name.tag",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.tag.css",
+        "entity.name.tag.less"
+      ],
+      "settings": {
+        "foreground": "#d7ba7d"
+      }
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "settings": {
+        "foreground": "#9cdcfe"
+      }
+    },
+    {
+      "scope": [
+        "entity.other.attribute-name.class.css",
+        "source.css entity.other.attribute-name.class",
+        "entity.other.attribute-name.id.css",
+        "entity.other.attribute-name.parent-selector.css",
+        "entity.other.attribute-name.parent.less",
+        "source.css entity.other.attribute-name.pseudo-class",
+        "entity.other.attribute-name.pseudo-element.css",
+        "source.css.less entity.other.attribute-name.id",
+        "entity.other.attribute-name.scss"
+      ],
+      "settings": {
+        "foreground": "#d7ba7d"
+      }
+    },
+    {
+      "scope": "invalid",
+      "settings": {
+        "foreground": "#f44747"
+      }
+    },
+    {
+      "scope": "markup.underline",
+      "settings": {
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "scope": "markup.bold",
+      "settings": {
+        "fontStyle": "bold",
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "markup.heading",
+      "settings": {
+        "fontStyle": "bold",
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "markup.italic",
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#C586C0"
+      }
+    },
+    {
+      "scope": "markup.strikethrough",
+      "settings": {
+        "fontStyle": "strikethrough"
+      }
+    },
+    {
+      "scope": "markup.inserted",
+      "settings": {
+        "foreground": "#b5cea8"
+      }
+    },
+    {
+      "scope": "markup.deleted",
+      "settings": {
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "scope": "markup.changed",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "punctuation.definition.quote.begin.markdown",
+      "settings": {
+        "foreground": "#6A9955"
+      }
+    },
+    {
+      "scope": "punctuation.definition.list.begin.markdown",
+      "settings": {
+        "foreground": "#6796e6"
+      }
+    },
+    {
+      "scope": "markup.inline.raw",
+      "settings": {
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "name": "brackets of XML/HTML tags",
+      "scope": "punctuation.definition.tag",
+      "settings": {
+        "foreground": "#808080"
+      }
+    },
+    {
+      "scope": [
+        "meta.preprocessor",
+        "entity.name.function.preprocessor"
+      ],
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "meta.preprocessor.string",
+      "settings": {
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "scope": "meta.preprocessor.numeric",
+      "settings": {
+        "foreground": "#b5cea8"
+      }
+    },
+    {
+      "scope": "meta.structure.dictionary.key.python",
+      "settings": {
+        "foreground": "#9cdcfe"
+      }
+    },
+    {
+      "scope": "meta.diff.header",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "storage",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "storage.type",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": [
+        "storage.modifier",
+        "keyword.operator.noexcept"
+      ],
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "meta.embedded.assembly"
+      ],
+      "settings": {
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "scope": "string.tag",
+      "settings": {
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "scope": "string.value",
+      "settings": {
+        "foreground": "#ce9178"
+      }
+    },
+    {
+      "scope": "string.regexp",
+      "settings": {
+        "foreground": "#d16969"
+      }
+    },
+    {
+      "name": "String interpolation",
+      "scope": [
+        "punctuation.definition.template-expression.begin",
+        "punctuation.definition.template-expression.end",
+        "punctuation.section.embedded"
+      ],
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "name": "Reset JavaScript string interpolation expression",
+      "scope": [
+        "meta.template.expression"
+      ],
+      "settings": {
+        "foreground": "#d4d4d4"
+      }
+    },
+    {
+      "scope": [
+        "support.type.vendored.property-name",
+        "support.type.property-name",
+        "source.css variable",
+        "source.coffee.embedded"
+      ],
+      "settings": {
+        "foreground": "#9cdcfe"
+      }
+    },
+    {
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "keyword.control",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "keyword.operator",
+      "settings": {
+        "foreground": "#d4d4d4"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "keyword.operator.cast",
+        "keyword.operator.sizeof",
+        "keyword.operator.alignof",
+        "keyword.operator.typeid",
+        "keyword.operator.alignas",
+        "keyword.operator.instanceof",
+        "keyword.operator.logical.python",
+        "keyword.operator.wordlike"
+      ],
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "keyword.other.unit",
+      "settings": {
+        "foreground": "#b5cea8"
+      }
+    },
+    {
+      "scope": [
+        "punctuation.section.embedded.begin.php",
+        "punctuation.section.embedded.end.php"
+      ],
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "support.function.git-rebase",
+      "settings": {
+        "foreground": "#9cdcfe"
+      }
+    },
+    {
+      "scope": "constant.sha.git-rebase",
+      "settings": {
+        "foreground": "#b5cea8"
+      }
+    },
+    {
+      "name": "coloring of the Java import and package identifiers",
+      "scope": [
+        "storage.modifier.import.java",
+        "variable.language.wildcard.java",
+        "storage.modifier.package.java"
+      ],
+      "settings": {
+        "foreground": "#d4d4d4"
+      }
+    },
+    {
+      "name": "this.self",
+      "scope": "variable.language",
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "name": "Function declarations",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "support.constant.handlebars",
+        "source.powershell variable.other.member",
+        "entity.name.operator.custom-literal"
+      ],
+      "settings": {
+        "foreground": "#DCDCAA"
+      }
+    },
+    {
+      "name": "Types declaration and references",
+      "scope": [
+        "support.class",
+        "support.type",
+        "entity.name.type",
+        "entity.name.namespace",
+        "entity.other.attribute",
+        "entity.name.scope-resolution",
+        "entity.name.class",
+        "storage.type.numeric.go",
+        "storage.type.byte.go",
+        "storage.type.boolean.go",
+        "storage.type.string.go",
+        "storage.type.uintptr.go",
+        "storage.type.error.go",
+        "storage.type.rune.go",
+        "storage.type.cs",
+        "storage.type.generic.cs",
+        "storage.type.modifier.cs",
+        "storage.type.variable.cs",
+        "storage.type.annotation.java",
+        "storage.type.generic.java",
+        "storage.type.java",
+        "storage.type.object.array.java",
+        "storage.type.primitive.array.java",
+        "storage.type.primitive.java",
+        "storage.type.token.java",
+        "storage.type.groovy",
+        "storage.type.annotation.groovy",
+        "storage.type.parameters.groovy",
+        "storage.type.generic.groovy",
+        "storage.type.object.array.groovy",
+        "storage.type.primitive.array.groovy",
+        "storage.type.primitive.groovy"
+      ],
+      "settings": {
+        "foreground": "#4EC9B0"
+      }
+    },
+    {
+      "name": "Types declaration and references, TS grammar specific",
+      "scope": [
+        "meta.type.cast.expr",
+        "meta.type.new.expr",
+        "support.constant.math",
+        "support.constant.dom",
+        "support.constant.json",
+        "entity.other.inherited-class",
+        "punctuation.separator.namespace.ruby"
+      ],
+      "settings": {
+        "foreground": "#4EC9B0"
+      }
+    },
+    {
+      "name": "Control flow / Special keywords",
+      "scope": [
+        "keyword.control",
+        "source.cpp keyword.operator.new",
+        "keyword.operator.delete",
+        "keyword.other.using",
+        "keyword.other.directive.using",
+        "keyword.other.operator",
+        "entity.name.operator"
+      ],
+      "settings": {
+        "foreground": "#C586C0"
+      }
+    },
+    {
+      "name": "Variable and parameter name",
+      "scope": [
+        "variable",
+        "meta.definition.variable.name",
+        "support.variable",
+        "entity.name.variable",
+        "constant.other.placeholder"
+      ],
+      "settings": {
+        "foreground": "#9CDCFE"
+      }
+    },
+    {
+      "name": "Constants and enums",
+      "scope": [
+        "variable.other.constant",
+        "variable.other.enummember"
+      ],
+      "settings": {
+        "foreground": "#4FC1FF"
+      }
+    },
+    {
+      "name": "Object keys, TS grammar specific",
+      "scope": [
+        "meta.object-literal.key"
+      ],
+      "settings": {
+        "foreground": "#9CDCFE"
+      }
+    },
+    {
+      "name": "CSS property value",
+      "scope": [
+        "support.constant.property-value",
+        "support.constant.font-name",
+        "support.constant.media-type",
+        "support.constant.media",
+        "constant.other.color.rgb-value",
+        "constant.other.rgb-value",
+        "support.constant.color"
+      ],
+      "settings": {
+        "foreground": "#CE9178"
+      }
+    },
+    {
+      "name": "Regular expression groups",
+      "scope": [
+        "punctuation.definition.group.regexp",
+        "punctuation.definition.group.assertion.regexp",
+        "punctuation.definition.character-class.regexp",
+        "punctuation.character.set.begin.regexp",
+        "punctuation.character.set.end.regexp",
+        "keyword.operator.negation.regexp",
+        "support.other.parenthesis.regexp"
+      ],
+      "settings": {
+        "foreground": "#CE9178"
+      }
+    },
+    {
+      "scope": [
+        "constant.character.character-class.regexp",
+        "constant.other.character-class.set.regexp",
+        "constant.other.character-class.regexp",
+        "constant.character.set.regexp"
+      ],
+      "settings": {
+        "foreground": "#d16969"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator.or.regexp",
+        "keyword.control.anchor.regexp"
+      ],
+      "settings": {
+        "foreground": "#DCDCAA"
+      }
+    },
+    {
+      "scope": "keyword.operator.quantifier.regexp",
+      "settings": {
+        "foreground": "#d7ba7d"
+      }
+    },
+    {
+      "scope": [
+        "constant.character",
+        "constant.other.option"
+      ],
+      "settings": {
+        "foreground": "#569cd6"
+      }
+    },
+    {
+      "scope": "constant.character.escape",
+      "settings": {
+        "foreground": "#d7ba7d"
+      }
+    },
+    {
+      "scope": "entity.name.label",
+      "settings": {
+        "foreground": "#C8C8C8"
+      }
+    },
+    {
+      "name": "DDS - comments",
+      "scope": [
+        "comment.line.dds",
+        "comment.block.line.dds"
+      ],
+      "settings": {
+        "foreground": "#FFADAD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "DDS - keywords, literals and values in the functions area",
+      "scope": [
+        "keyword.other.dds",
+        "string.quoted.single.dds",
+        "string.other.dds",
+        "constant.numeric.dds",
+        "constant.other.dds",
+        "constant.language.dds.pf.check",
+        "constant.language.dds.lf.check",
+        "constant.language.dds.pf.edtcde",
+        "constant.language.dds.lf.edtcde",
+        "constant.language.dds.prtf.edtcde",
+        "constant.language.dds.pf.refshift",
+        "constant.language.dds.lf.refshift",
+        "punctuation.parenthesis.rdi.dds",
+        "meta.value.rdi.dds",
+        "variable.other.dds",
+        "constant.language.dds"
+      ],
+      "settings": {
+        "foreground": "#ADFFAD"
+      }
+    },
+    {
+      "name": "DDS - name type (R/K) and record and field names",
+      "scope": [
+        "constant.language.dds.pf.nametype",
+        "constant.language.dds.lf.nametype",
+        "constant.language.dds.dspf.nameType",
+        "constant.language.dds.prtf.nameType",
+        "constant.language.dds.icff.nameType",
+        "entity.name.field.rdi.dds"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "DDS - length and decimal positions",
+      "scope": [
+        "constant.language.dds.pf.len",
+        "constant.language.dds.lf.len",
+        "constant.language.dds.dspf.len",
+        "constant.language.dds.prtf.len",
+        "constant.language.dds.icff.len",
+        "constant.language.dds.pf.decpos",
+        "constant.language.dds.lf.decpos",
+        "constant.language.dds.dspf.decpos",
+        "constant.language.dds.prtf.decpos",
+        "constant.language.dds.icff.decpos"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "DDS - data type",
+      "scope": [
+        "constant.language.dds.pf.datatype",
+        "constant.language.dds.lf.datatype",
+        "constant.language.dds.dspf.dataType",
+        "constant.language.dds.prtf.dataType",
+        "constant.language.dds.icff.dataType"
+      ],
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "DDS - columns 1-5 (RDi shows them in white in DDS, not salmon as in RPG)",
+      "scope": "source.dds comment.gutter",
+      "settings": {
+        "foreground": "#FFFFFF",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "DDS - indicator AND/OR (column 7: A / O)",
+      "scope": [
+        "constant.language.dds.dspf.andor",
+        "constant.language.dds.prtf.andor",
+        "constant.language.dds.icff.andor"
+      ],
+      "settings": {
+        "foreground": "#FFADAD"
+      }
+    },
+    {
+      "name": "DDS - conditioning indicators",
+      "scope": [
+        "constant.language.dds.dspf.n01",
+        "constant.language.dds.dspf.n02",
+        "constant.language.dds.dspf.n03",
+        "constant.language.dds.prtf.n01",
+        "constant.language.dds.prtf.n02",
+        "constant.language.dds.prtf.n03",
+        "constant.language.dds.icff.n01",
+        "constant.language.dds.icff.n02",
+        "constant.language.dds.icff.n03",
+        "constant.language.dds.indicator.rdi"
+      ],
+      "settings": {
+        "foreground": "#2EFF2E"
+      }
+    },
+    {
+      "name": "DDS - N of a negated indicator",
+      "scope": "constant.language.dds.negate.rdi",
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "DDS - the A in column 6 (also on comment lines)",
+      "scope": [
+        "keyword.other.dds.pf.spec",
+        "keyword.other.dds.lf.spec",
+        "keyword.other.dds.dspf.spec",
+        "keyword.other.dds.prtf.spec",
+        "keyword.other.dds.icff.spec",
+        "keyword.other.dds.spec.rdi"
+      ],
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "DDS - field usage (B, I, O, H, P)",
+      "scope": [
+        "constant.language.dds.pf.use",
+        "constant.language.dds.lf.use",
+        "constant.language.dds.dspf.usage",
+        "constant.language.dds.prtf.usage",
+        "constant.language.dds.icff.usage"
+      ],
+      "settings": {
+        "foreground": "#2EFF2E"
+      }
+    },
+    {
+      "name": "DDS - line and position (DSPF / PRTF)",
+      "scope": [
+        "constant.language.dds.dspf.locline",
+        "constant.language.dds.dspf.locpos",
+        "constant.language.dds.prtf.locline",
+        "constant.language.dds.prtf.locpos"
+      ],
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "RPGLE - comments",
+      "scope": [
+        "comment.line.rpgle",
+        "comment.block.rpgle",
+        "comment.block.line.rpgle"
+      ],
+      "settings": {
+        "foreground": "#FFADAD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "RPGLE - ctl-opt, dcl-xx, end-xx, begsr/endsr and opcodes",
+      "scope": [
+        "storage.type.rpgle.free",
+        "keyword.other.rpgle.free"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPGLE - control opcodes (if, else, dow, exsr, begsr, endsr...), operators, : and punctuation",
+      "scope": [
+        "keyword.control.flow.rdi.rpgle",
+        "storage.type.rpgle.free.definition.subr",
+        "keyword.operator.rpgle",
+        "keyword.other.rpgle",
+        "punctuation.rdi.rpgle"
+      ],
+      "settings": {
+        "foreground": "#ADFFAD"
+      }
+    },
+    {
+      "name": "RPGLE - definition keywords (likeds, dim, usage, datfmt...)",
+      "scope": "entity.name.function.rpgle",
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "RPGLE - literals",
+      "scope": [
+        "string.quoted.single.rpgle",
+        "string.other.rpgle.hex"
+      ],
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "RPGLE - special values (*ISO, *on, *off...)",
+      "scope": "constant.language.rpgle",
+      "settings": {
+        "foreground": "#ADADFF"
+      }
+    },
+    {
+      "name": "RPGLE - indicators (*in50, *inlr, *inkc, *in(50)...): white, as in RDi",
+      "scope": "constant.language.rpgle.indicator",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPGLE - numbers and %xxx built-in functions",
+      "scope": [
+        "constant.numeric.rpgle",
+        "support.function.rpgle.bif"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPGLE - variable, file and subroutine names",
+      "scope": [
+        "variable.other.rpgle.free",
+        "string.other.rpgle.precompiler.include"
+      ],
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPGLE - directives (/include, /copy...) and Exec SQL",
+      "scope": [
+        "keyword.control.rpgle.free.precompiler",
+        "keyword.other.rpgle.free.precompiler",
+        "keyword.other.rpgle.sql"
+      ],
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "RPGLE - SQL keywords, SET OPTION options, special values and functions",
+      "scope": [
+        "keyword.operator.rpgle.sql.reserved",
+        "keyword.other.sqloption.rdi",
+        "constant.language.rpgle.sql",
+        "support.function.rpgle.sql",
+        "storage.type.rpgle.sql",
+        "variable.language.rpgle.sql"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPGLE - inside SQL: table and column names, host variables, =, commas, parentheses and ;",
+      "scope": [
+        "meta.embedded.sql.rdi",
+        "variable.parameter.rpgle.sql",
+        "constant.language.rpgle.sql.schema",
+        "keyword.operator.rpgle.sql",
+        "punctuation.terminator.rpgle.sql",
+        "punctuation.separator.rdi.sql"
+      ],
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - columns 1-5 (sequence / change mark)",
+      "scope": "source.rpgle comment.gutter",
+      "settings": {
+        "foreground": "#FFADAD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "RPG fixed - specification letter (column 6) and opcodes",
+      "scope": [
+        "keyword.other.rpgle.fixed.specs",
+        "keyword.other.rpgle.fixed.c.operation"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - factor 1 and result field",
+      "scope": "variable.other.factor.rdi",
+      "settings": {
+        "foreground": "#ADADAD"
+      }
+    },
+    {
+      "name": "RPG fixed - factor 2 and extended factor 2 (IF, EVAL...)",
+      "scope": [
+        "variable.other.factor2.rdi",
+        "meta.fixed.extfactor2.rdi"
+      ],
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - length and decimal positions",
+      "scope": [
+        "constant.language.rpgle.fixed.c.len",
+        "constant.language.rpgle.fixed.c.decpos"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPG fixed - HI indicator (positions 71-72)",
+      "scope": "constant.language.rpgle.fixed.c.hi",
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "RPG fixed - LO indicator (positions 73-74)",
+      "scope": "constant.language.rpgle.fixed.c.lo",
+      "settings": {
+        "foreground": "#2EFF2E"
+      }
+    },
+    {
+      "name": "RPG fixed - directives (/COPY, /FREE...)",
+      "scope": [
+        "keyword.other.rpgle.fixed.precompiler",
+        "keyword.control.rpgle.fixed.precompiler"
+      ],
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "RPG fixed - items not yet compared with RDi (EQ, conditioning indicators, remaining D/I/P columns...) keep the Dark Modern colour",
+      "scope": [
+        "keyword.other.rpgle.fixed.c.extfactor2",
+        "constant.language.rpgle.fixed.c.eq",
+        "constant.language.rpgle.fixed.c.n01",
+        "constant.language.rpgle.fixed.c.ctrl",
+        "constant.language.rpgle.fixed.d",
+        "constant.language.rpgle.fixed.p",
+        "constant.language.rpgle.fixed.i",
+        "constant.language.rpgle.fixed.o"
+      ],
+      "settings": {
+        "foreground": "#569CD6"
+      }
+    },
+    {
+      "name": "RPG fixed - F specification: cyan except the file name (IF/UF/O, A, E, K, DISK and keywords)",
+      "scope": [
+        "rpgle.fixed.f",
+        "constant.language.rpgle.fixed.f",
+        "constant.language.rpgle.fixed.fi",
+        "entity.name.function.rpgle.fixed.f",
+        "rpgle.fixed.f punctuation.rdi.rpgle",
+        "rpgle.fixed.f constant.language.rpgle",
+        "rpgle.fixed.f constant.numeric.rpgle"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG III - F specification: type (I/O/U/C), format (E/F), address type (K) and addition (A)",
+      "scope": [
+        "constant.language.rpg.f.type",
+        "constant.language.rpg.f.format",
+        "constant.language.rpg.fx.addrtype",
+        "constant.language.rpg.f.addrtype",
+        "constant.language.rpg.f.addition"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG III - F specification: designation (P/S/R/T/F), device (DISK...) and continuation K",
+      "scope": [
+        "constant.language.rpg.f.designation",
+        "constant.language.rpg.f.device",
+        "constant.language.rpg.f.continuation"
+      ],
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "RPG III - F specification: file name and option (INFSR...)",
+      "scope": [
+        "variable.other.fname.rpg.rdi",
+        "support.function.rpg.f.option"
+      ],
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG III - F specification: the RENAME option (RDi shows it in cyan, unlike INFSR)",
+      "scope": "support.function.rpg.f.option.rename.rdi",
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG III - F specification: option value (*PSSR...)",
+      "scope": "variable.other.foption.rpg.rdi",
+      "settings": {
+        "foreground": "#ADADAD"
+      }
+    },
+    {
+      "name": "RPG fixed - H specification: all cyan except literals",
+      "scope": [
+        "rpgle.fixed.h",
+        "entity.name.function.rpgle.fixed.h.keywords",
+        "rpgle.fixed.h punctuation.rdi.rpgle",
+        "rpgle.fixed.h constant.language.rpgle",
+        "rpgle.fixed.h constant.numeric.rpgle",
+        "rpgle.fixed.h keyword.operator.rpgle",
+        "rpgle.fixed.h keyword.other.rpgle",
+        "constant.language.rpg.h"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - O specification: names (file, exception, fields, UDATE, PAGE...)",
+      "scope": [
+        "rpgle.fixed.o",
+        "rpgle.fixed.o constant.language.rpgle"
+      ],
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - O specification: type (H/D/T/E) and edit code",
+      "scope": [
+        "constant.language.rpgle.fixed.o.type",
+        "constant.language.rpgle.fixed.o.editcode"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - O specification: space before / after",
+      "scope": [
+        "constant.language.rpgle.fixed.o.spacebefore",
+        "constant.language.rpgle.fixed.o.spaceafter"
+      ],
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "RPG fixed - O specification: skip before / after and end position",
+      "scope": [
+        "constant.language.rpgle.fixed.o.skipbefore",
+        "constant.language.rpgle.fixed.o.skipafter",
+        "constant.language.rpgle.fixed.o.endpos"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPG fixed - F specification: file name",
+      "scope": "variable.other.fname.rdi.rpgle",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - D specification: name",
+      "scope": "variable.other.dname.rdi.rpgle",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - D specification: definition type (S, DS, PR, PI, C) and keywords with their parentheses, numbers and values",
+      "scope": [
+        "constant.language.rpgle.fixed.d.dectype",
+        "entity.name.function.rpgle.fixed.d.keywords",
+        "meta.value.rdi.rpgle.d",
+        "rpgle.fixed.d punctuation.rdi.rpgle",
+        "rpgle.fixed.d constant.numeric.rpgle",
+        "rpgle.fixed.d constant.language.rpgle"
+      ],
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - D specification: the U in UDS",
+      "scope": "constant.language.rpgle.fixed.d.dstype",
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "RPG fixed - D specification: from position and decimal positions",
+      "scope": [
+        "constant.language.rpgle.fixed.d.from",
+        "constant.language.rpgle.fixed.d.decpos"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPG fixed - D specification: to position / length",
+      "scope": "constant.language.rpgle.fixed.d.to",
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "RPG III - comments and columns 1-5",
+      "scope": [
+        "comment.line.rpg",
+        "source.rpg comment.gutter"
+      ],
+      "settings": {
+        "foreground": "#FFADAD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "RPG III - specification letter",
+      "scope": "keyword.other.rpg.spec.rdi",
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "RPG III - opcodes (all cyan, control opcodes included)",
+      "scope": "keyword.other.rpg.operation.rdi",
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG III - factor 1 and factor 2",
+      "scope": [
+        "variable.other.factor1.rpg.rdi",
+        "string.other.rpg.precompiler.copy"
+      ],
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG III - length",
+      "scope": "constant.language.rpg.c.len",
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPG III - decimal positions",
+      "scope": "constant.language.rpg.c.decpos",
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "RPG III - HI / LO indicators",
+      "scope": "constant.language.rpg.c.hi",
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "scope": "constant.language.rpg.c.lo",
+      "settings": {
+        "foreground": "#2EFF2E"
+      }
+    },
+    {
+      "name": "RPG III - literals",
+      "scope": "string.quoted.single.rpg",
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "RPG III - I specification: names (file / DS, external name, field)",
+      "scope": "variable.other.iname.rpg.rdi",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "RPG III - I specification: DS and the E of externally described",
+      "scope": "constant.language.rpg.i.ds",
+      "settings": {
+        "foreground": "#2EFFFF"
+      }
+    },
+    {
+      "name": "RPG III - I specification: the U in UDS (and S / I in that position)",
+      "scope": "constant.language.rpg.i.ds.option",
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "RPG III - I specification: from position and decimal positions",
+      "scope": [
+        "constant.language.rpg.i.from",
+        "constant.language.rpg.i.decpos"
+      ],
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "RPG III - I specification: to position",
+      "scope": "constant.language.rpg.i.to",
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "RPG III - /COPY, /TITLE...",
+      "scope": "keyword.other.rpg.precompiler",
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "CL - comments and parameters (COND, FILE, VAR, VALUE...)",
+      "scope": [
+        "comment.line.cl",
+        "support.function.cl"
+      ],
+      "settings": {
+        "foreground": "#FFADAD",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "CL - commands",
+      "scope": "keyword.other.cl",
+      "settings": {
+        "foreground": "#FFFF2E"
+      }
+    },
+    {
+      "name": "CL - programming commands (IF, ENDDO, CHGVAR, CALL, MONMSG...): underlined as in RDi",
+      "scope": "keyword.control.rdi.cl",
+      "settings": {
+        "foreground": "#FFFF2E",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "CL - labels (LABEL:, END:...)",
+      "scope": "keyword.control.cl.label",
+      "settings": {
+        "foreground": "#ADADAD"
+      }
+    },
+    {
+      "name": "CL - parentheses, continuation character (+ / -) and operators (=, >, <...)",
+      "scope": [
+        "punctuation.paren.rdi.cl",
+        "punctuation.continuation.rdi.cl",
+        "keyword.operator.rdi.cl"
+      ],
+      "settings": {
+        "foreground": "#FFFFAD"
+      }
+    },
+    {
+      "name": "CL - special values (*LDA, *EQ, *CAT, *CHAR...)",
+      "scope": "constant.language.cl",
+      "settings": {
+        "foreground": "#ADFFAD"
+      }
+    },
+    {
+      "name": "CL - variables (&XXX)",
+      "scope": "variable.parameter.cl",
+      "settings": {
+        "foreground": "#ADADFF"
+      }
+    },
+    {
+      "name": "CL - numbers",
+      "scope": "constant.numeric.cl",
+      "settings": {
+        "foreground": "#ADFFFF"
+      }
+    },
+    {
+      "name": "CL - literals",
+      "scope": "string.quoted.single.cl",
+      "settings": {
+        "foreground": "#FFADFF"
+      }
+    },
+    {
+      "name": "CL - built-in functions (%SST, %SUBSTRING...)",
+      "scope": "support.function.builtin.rdi.cl",
+      "settings": {
+        "foreground": "#FF2EFF"
+      }
+    },
+    {
+      "name": "CL - values (program, file, message names...)",
+      "scope": "meta.value.rdi.cl",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    }
+  ],
+  "semanticHighlighting": true,
+  "semanticTokenColors": {
+    "newOperator": "#C586C0",
+    "stringLiteral": "#ce9178",
+    "customLiteral": "#DCDCAA",
+    "numberLiteral": "#b5cea8"
+  },
+  "colors": {
+    "checkbox.border": "#CECECE",
+    "editorGroupHeader.connectedTabsBackground": "#E5E5E5",
+    "editorGroupHeader.tabsBorder": "#E5E5E5",
+    "activityBarBadge.background": "#005FB8",
+    "browser.border": "#00000000",
+    "sideBarTitle.foreground": "#3B3B3B",
+    "list.hoverBackground": "#F2F2F2",
+    "menu.border": "#CECECE",
+    "input.placeholderForeground": "#767676",
+    "searchEditor.textInputBorder": "#CECECE",
+    "settings.textInputBorder": "#CECECE",
+    "settings.numberInputBorder": "#CECECE",
+    "statusBarItem.remoteForeground": "#FFFFFF",
+    "statusBarItem.remoteBackground": "#005FB8",
+    "statusBar.inactiveBackground": "#F8F8F8",
+    "ports.iconRunningProcessForeground": "#369432",
+    "sideBarSectionHeader.background": "#F8F8F8",
+    "sideBarSectionHeader.border": "#E5E5E5",
+    "tab.selectedForeground": "#333333",
+    "tab.inactiveForeground": "#616161",
+    "tab.selectedBackground": "#E4E6F1",
+    "tab.lastPinnedBorder": "#D4D4D4",
+    "notebook.cellBorderColor": "#E5E5E5",
+    "notebook.selectedCellBackground": "#C8DDF150",
+    "statusBarItem.errorBackground": "#C72E0F",
+    "list.activeSelectionIconForeground": "#000000",
+    "list.focusAndSelectionOutline": "#005FB8",
+    "terminal.inactiveSelectionBackground": "#E5EBF1",
+    "widget.border": "#E5E5E5",
+    "actionBar.toggledBackground": "#dddddd",
+    "agentsNewSessionButton.border": "#D8D8D8",
+    "agentsChatInput.border": "#D8D8D8",
+    "agentsPanel.border": "#E5E5E5",
+    "surface.border": "#E5E5E5",
+    "modernActivityBarItem.activeBackground": "#e4e6f1",
+    "modernActivityBarItem.hoverBackground": "#F2F2F2",
+    "modernActivityBarItem.activeForeground": "#3B3B3B",
+    "modernActivityBarItem.hoverForeground": "#3B3B3B",
+    "modernActivityBar.border": "#E5E5E5",
+    "titleBar.inactiveBackground": "#F8F8F8",
+    "activityBar.activeBorder": "#005FB8",
+    "activityBar.background": "#F8F8F8",
+    "activityBar.border": "#E5E5E5",
+    "activityBar.foreground": "#1F1F1F",
+    "activityBar.inactiveForeground": "#616161",
+    "activityBarBadge.foreground": "#FFFFFF",
+    "badge.background": "#CCCCCC",
+    "badge.foreground": "#3B3B3B",
+    "button.background": "#005FB8",
+    "button.border": "#0000001a",
+    "button.foreground": "#FFFFFF",
+    "button.hoverBackground": "#0258A8",
+    "button.secondaryBackground": "#E5E5E5",
+    "button.secondaryForeground": "#3B3B3B",
+    "button.secondaryHoverBackground": "#CCCCCC",
+    "chat.slashCommandBackground": "#ADCEFF7A",
+    "chat.slashCommandForeground": "#26569E",
+    "chat.editedFileForeground": "#895503",
+    "checkbox.background": "#F8F8F8",
+    "descriptionForeground": "#3B3B3B",
+    "dropdown.background": "#FFFFFF",
+    "dropdown.border": "#CECECE",
+    "dropdown.foreground": "#3B3B3B",
+    "dropdown.listBackground": "#FFFFFF",
+    "editorGroup.border": "#E5E5E5",
+    "editorGroupHeader.tabsBackground": "#F8F8F8",
+    "errorForeground": "#F85149",
+    "focusBorder": "#005FB8",
+    "foreground": "#3B3B3B",
+    "icon.foreground": "#3B3B3B",
+    "input.background": "#FFFFFF",
+    "input.border": "#CECECE",
+    "input.foreground": "#3B3B3B",
+    "inputOption.activeBackground": "#BED6ED",
+    "inputOption.activeBorder": "#005FB8",
+    "inputOption.activeForeground": "#000000",
+    "keybindingLabel.foreground": "#3B3B3B",
+    "list.activeSelectionBackground": "#E8E8E8",
+    "list.activeSelectionForeground": "#000000",
+    "menu.selectionBackground": "#005FB8",
+    "menu.selectionForeground": "#ffffff",
+    "notificationCenterHeader.background": "#FFFFFF",
+    "notificationCenterHeader.foreground": "#3B3B3B",
+    "notifications.background": "#FFFFFF",
+    "notifications.border": "#E5E5E5",
+    "notifications.foreground": "#3B3B3B",
+    "panel.background": "#F8F8F8",
+    "panel.border": "#E5E5E5",
+    "panelInput.border": "#E5E5E5",
+    "panelTitle.activeBorder": "#005FB8",
+    "panelTitle.activeForeground": "#3B3B3B",
+    "panelTitle.inactiveForeground": "#3B3B3B",
+    "pickerGroup.border": "#E5E5E5",
+    "pickerGroup.foreground": "#8B949E",
+    "progressBar.background": "#005FB8",
+    "quickInput.background": "#F8F8F8",
+    "quickInput.foreground": "#3B3B3B",
+    "quickInputList.focusBackground": "#005FB8",
+    "quickInputList.focusForeground": "#FFFFFF",
+    "quickInputList.focusIconForeground": "#FFFFFF",
+    "quickInputList.focusHighlightForeground": "#FFFFFF",
+    "settings.dropdownBackground": "#FFFFFF",
+    "settings.dropdownBorder": "#CECECE",
+    "settings.headerForeground": "#1F1F1F",
+    "settings.modifiedItemIndicator": "#BB800966",
+    "sideBar.background": "#F8F8F8",
+    "sideBar.border": "#E5E5E5",
+    "sideBar.foreground": "#3B3B3B",
+    "sideBarSectionHeader.foreground": "#3B3B3B",
+    "statusBar.background": "#F8F8F8",
+    "statusBar.foreground": "#3B3B3B",
+    "statusBar.border": "#E5E5E5",
+    "statusBarItem.hoverBackground": "#1F1F1F11",
+    "statusBarItem.hoverForeground": "#000000",
+    "statusBarItem.compactHoverBackground": "#CCCCCC",
+    "statusBar.debuggingBackground": "#FD716C",
+    "statusBar.debuggingForeground": "#000000",
+    "statusBar.focusBorder": "#005FB8",
+    "statusBar.noFolderBackground": "#F8F8F8",
+    "statusBarItem.focusBorder": "#005FB8",
+    "statusBarItem.prominentBackground": "#6E768166",
+    "tab.activeBackground": "#FFFFFF",
+    "tab.activeBorder": "#F8F8F8",
+    "tab.activeBorderTop": "#005FB8",
+    "tab.activeForeground": "#3B3B3B",
+    "tab.selectedBorderTop": "#68a3da",
+    "tab.border": "#E5E5E5",
+    "tab.hoverBackground": "#FFFFFF",
+    "tab.inactiveBackground": "#F8F8F8",
+    "tab.unfocusedActiveBorder": "#F8F8F8",
+    "tab.unfocusedActiveBorderTop": "#E5E5E5",
+    "tab.unfocusedHoverBackground": "#F8F8F8",
+    "terminalCursor.foreground": "#005FB8",
+    "terminal.foreground": "#3B3B3B",
+    "terminal.tab.activeBorder": "#005FB8",
+    "textBlockQuote.background": "#F8F8F8",
+    "textBlockQuote.border": "#E5E5E5",
+    "textCodeBlock.background": "#F8F8F8",
+    "textLink.activeForeground": "#005FB8",
+    "textLink.foreground": "#005FB8",
+    "textPreformat.foreground": "#3B3B3B",
+    "textPreformat.background": "#0000001F",
+    "textSeparator.foreground": "#21262D",
+    "titleBar.activeBackground": "#F8F8F8",
+    "titleBar.activeForeground": "#1E1E1E",
+    "titleBar.border": "#E5E5E5",
+    "titleBar.inactiveForeground": "#8B949E",
+    "welcomePage.tileBackground": "#F3F3F3",
+    "editor.background": "#1F1F1F",
+    "editor.foreground": "#CCCCCC",
+    "editor.inactiveSelectionBackground": "#3A3D41",
+    "editorIndentGuide.background1": "#404040",
+    "editorIndentGuide.activeBackground1": "#707070",
+    "editor.selectionHighlightBackground": "#ADD6FF26",
+    "editor.findMatchBackground": "#9E6A03",
+    "editorGutter.addedBackground": "#2EA043",
+    "editorGutter.deletedBackground": "#F85149",
+    "editorGutter.modifiedBackground": "#0078D4",
+    "editorLineNumber.activeForeground": "#CCCCCC",
+    "editorLineNumber.foreground": "#6E7681",
+    "editorOverviewRuler.border": "#010409",
+    "editorWidget.background": "#202020",
+    "peekViewEditor.background": "#1F1F1F",
+    "peekViewEditor.matchHighlightBackground": "#BB800966",
+    "peekViewResult.background": "#1F1F1F",
+    "peekViewResult.matchHighlightBackground": "#BB800966",
+    "editorInlayHint.background": "#00000000",
+    "tab.unfocusedActiveBackground": "#FFFFFF",
+    "tab.unfocusedActiveForeground": "#3B3B3B",
+    "modernEditorTab.activeBackground": "#FFFFFF",
+    "modernEditorTab.activeForeground": "#3B3B3B",
+    "breadcrumb.background": "#FFFFFF",
+    "breadcrumb.foreground": "#616161",
+    "breadcrumb.focusForeground": "#3B3B3B",
+    "breadcrumb.activeSelectionForeground": "#3B3B3B",
+    "breadcrumbPicker.background": "#F8F8F8",
+    "editorWidget.foreground": "#CCCCCC",
+    "editorHoverWidget.foreground": "#CCCCCC",
+    "editorSuggestWidget.foreground": "#CCCCCC",
+    "editorSuggestWidget.selectedForeground": "#CCCCCC",
+    "editorCursor.foreground": "#AEAFAD",
+    "editor.lineHighlightBorder": "#282828",
+    "editor.selectionBackground": "#264F78",
+    "editor.wordHighlightBackground": "#575757B8",
+    "editor.wordHighlightStrongBackground": "#004972B8",
+    "editor.findMatchHighlightBackground": "#EA5C0055",
+    "editor.foldBackground": "#264F784D",
+    "editorWhitespace.foreground": "#E3E4E229",
+    "editorRuler.foreground": "#5A5A5A",
+    "editorBracketMatch.background": "#0064001A",
+    "editorBracketMatch.border": "#888888",
+    "editorWidget.border": "#454545",
+    "editorHoverWidget.background": "#202020",
+    "editorHoverWidget.border": "#454545",
+    "editorSuggestWidget.background": "#202020",
+    "editorSuggestWidget.border": "#454545",
+    "editorSuggestWidget.selectedBackground": "#04395E",
+    "editorError.foreground": "#F14C4C",
+    "editorWarning.foreground": "#CCA700",
+    "editorInfo.foreground": "#3794FF",
+    "peekView.border": "#3794FF",
+    "peekViewTitle.background": "#252526",
+    "minimap.selectionHighlight": "#264F78",
+    "diffEditor.insertedTextBackground": "#9CCC2C33",
+    "diffEditor.removedTextBackground": "#FF000033",
+    "diffEditor.insertedLineBackground": "#9BB95533",
+    "diffEditor.removedLineBackground": "#FF000033"
+  }
+}

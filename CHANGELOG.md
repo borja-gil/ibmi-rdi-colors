@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Two new **light** color themes with a dark editor, closer to how RDi looks: the VS Code window (side bar, tabs, panels, status bar) as in Light Modern, and the editor as in one of the dark RDi themes, with the RDi colors. **Light Modern RDi Dimmed** has the editor of Dark Dimmed RDi and **Light Modern RDi Dark** the editor of Dark Modern RDi. The active tab and the breadcrumbs stay light, and hovers, find and suggestions are drawn dark with light text. Views of other extensions that use the editor background (webviews) may need their own fix to read well.
+- With these two themes, the **Claude Code panel** gets light code blocks, tool calls and diffs: the extension adds a few lines of CSS to the installed Claude Code extension, again after each Claude Code update, and takes them away with other themes or when it is uninstalled. Setting `ibmiRdiColors.claudeCodeLightPanel` (on by default). The extension now also starts when VS Code starts (`onStartupFinished`) for this.
+
 ## 1.2.7
 
 - Free cursor: **Ctrl+Alt+Up / Ctrl+Alt+Down** (add a cursor above or below, to type on several lines at once) now keep the column. Before, a new cursor on a shorter line went to the end of its text, as if the free cursor were off. Shorter lines are filled with blanks up to the column, and each line is cleaned up when it no longer has a cursor and nothing was typed after the blanks (for example after Esc).

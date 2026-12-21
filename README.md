@@ -1,6 +1,6 @@
 # IBM i: RDi Colors
 
-Color your IBM i sources in VS Code **the way the IBM Rational Developer for i (RDi) editor does**. Comes with two dark color themes: **Dark Modern RDi**, with the bright RDi colors on top of VS Code's Dark Modern theme, and **Dark Dimmed RDi**, with softer colors based on GitHub's Dark Dimmed palette.
+Color your IBM i sources in VS Code **the way the IBM Rational Developer for i (RDi) editor does**. Comes with two dark color themes: **Dark Modern RDi**, with the bright RDi colors on top of VS Code's Dark Modern theme, and **Dark Dimmed RDi**, with softer colors based on GitHub's Dark Dimmed palette. And two light ones with a dark editor, closer to how RDi looks: **Light Modern RDi Dark** and **Light Modern RDi Dimmed**.
 
 *[Leer en español](#español)*
 
@@ -38,9 +38,11 @@ All screenshots except the first one use the **Dark Modern RDi** theme. They are
 
 ## Features
 
-- **Two color themes** with RDi colors for IBM i sources:
+- **Four color themes** with RDi colors for IBM i sources:
   - **`Dark Modern RDi`**: VS Code's Dark Modern theme with the bright RDi colors. Every other language looks exactly as in Dark Modern.
   - **`Dark Dimmed RDi`**: a gray-blue background (`#22272E`) and the same RDi color scheme in softer tones, based on GitHub's Dark Dimmed palette. Easier on the eyes in long sessions. Other languages get GitHub Dark Dimmed style colors.
+  - **`Light Modern RDi Dark`** and **`Light Modern RDi Dimmed`**: a light window with a dark editor, as in RDi. The side bar, tabs, panels and status bar look as in VS Code's Light Modern theme, and the editor as in Dark Modern RDi or Dark Dimmed RDi, with the same colors for every language. The active tab and the breadcrumbs stay light, and hovers, find and suggestions are dark with light text, like the editor. See the known limitations.
+- **Claude Code panel with the light themes:** with Light Modern RDi Dark or Dimmed, the Claude Code panel would draw code blocks, tool calls and diffs on the dark editor background with dark text. While one of these themes is active, the extension adds a few lines of CSS to the installed Claude Code extension so that its panel uses light code blocks. They are added again after each Claude Code update and taken away with any other theme or when this extension is uninstalled. It takes effect after reloading the window (the extension offers to do it). Turn it off with `ibmiRdiColors.claudeCodeLightPanel`.
 - **Column-aware coloring rules** that complement the grammars of the *IBM i Languages* extension, so that things RDi colors differently are told apart:
   - **DDS (PF, LF, DSPF, PRTF):** record and field names, conditioning indicators (the `N` apart from the number), values inside keywords, the `A` on comment lines.
   - **RPGLE / SQLRPGLE free format:** flow control opcodes (`if`, `dow`, `exsr`...) apart from the rest, the whole `exec sql ... ;` block, parentheses and semicolons.
@@ -92,7 +94,7 @@ It works in DDS, RPGLE/SQLRPGLE, RPG III and CL sources, with any color theme.
 
 - It finds the column under the mouse with invisible inlay hints, so `editor.inlayHints.enabled` must be on.
 - VS Code draws at most 43 characters of inlay hints per line by default, so you could only click 43 columns past the end of a line. When you turn the free cursor on, it offers to set `editor.inlayHints.maximumLength` to `0` (no limit) for these languages.
-- The two RDi themes draw inlay hints without a background. With other themes you may see gray bands to the right of the lines; to hide them, add this to your user settings. In both cases inlay hints of other extensions are also shown without their background box.
+- The RDi themes draw inlay hints without a background. With other themes you may see gray bands to the right of the lines; to hide them, add this to your user settings. In both cases inlay hints of other extensions are also shown without their background box.
 
   ```json
   "workbench.colorCustomizations": {
@@ -107,9 +109,11 @@ It works in DDS, RPGLE/SQLRPGLE, RPG III and CL sources, with any color theme.
 ## Usage
 
 1. Install the extension.
-2. Press `Ctrl+K Ctrl+T` (or run *Preferences: Color Theme*) and pick **Dark Modern RDi** or **Dark Dimmed RDi**.
+2. Press `Ctrl+K Ctrl+T` (or run *Preferences: Color Theme*) and pick **Dark Modern RDi** or **Dark Dimmed RDi**, or for a light window **Light Modern RDi Dark** or **Light Modern RDi Dimmed**.
 
 ## Main colors
+
+The light themes use the colors of their editor: Light Modern RDi Dark those of Dark Modern RDi, and Light Modern RDi Dimmed those of Dark Dimmed RDi.
 
 | Element | Dark Modern RDi | Dark Dimmed RDi |
 |---|---|---|
@@ -125,14 +129,14 @@ It works in DDS, RPGLE/SQLRPGLE, RPG III and CL sources, with any color theme.
 
 ## Known limitations
 
-- Dark themes only.
+- Light Modern RDi Dark and Light Modern RDi Dimmed: VS Code has a single editor background, and it is also used by the views of other extensions that open as tabs in the editor area or draw web content (webviews). Some of them assume a light background in a light theme, so they may show dark text on the dark editor background, or the editor's light text on a light background. This depends on each extension, not on the theme. For the Claude Code panel the extension applies a fix (see Features).
 - Column-based coloring assumes the standard layout of each specification. A source with shifted columns is colored wrongly, just as in RDi.
 - Free cursor: the cursor first shows for a moment at the end of the text and then moves to the column you clicked. Lines with tab characters are left out.
 - A few rarely used items have not been compared with RDi yet and keep a provisional color (blue `#569CD6` in Dark Modern RDi, orange `#F69D50` in Dark Dimmed RDi): the EQ indicator of C specs and RPGLE I and P specs.
 
 ## Building the themes
 
-The theme files in `themes/*-rdi-color-theme.json` are generated, so do not edit them by hand. The coloring rules are in `src/rdi-rules.json`, where each rule names a color slot (`cyan`, `salmon`...), and `src/variants.json` gives each theme its color for every slot. After changing either file, regenerate the themes with:
+The theme files in `themes/*-rdi-color-theme.json` are generated, so do not edit them by hand. The coloring rules are in `src/rdi-rules.json`, where each rule names a color slot (`cyan`, `salmon`...), and `src/variants.json` gives each theme its color for every slot. The light themes take the window colors of VS Code's Light Modern theme (copied in `src/vscode-themes`) and the editor and token colors of a dark theme (`uiFrom` and `editorFrom` in `src/variants.json`). After changing either file, regenerate the themes with:
 
 ```
 powershell -ExecutionPolicy Bypass -File scripts/build-themes.ps1
@@ -142,7 +146,7 @@ Add `-Check` to only verify that the themes are up to date, without writing anyt
 
 ## Credits
 
-- Dark Modern RDi is based on the Dark Modern theme of Visual Studio Code (© Microsoft Corporation, MIT license). See `ThirdPartyNotices.txt`.
+- Dark Modern RDi is based on the Dark Modern theme of Visual Studio Code (© Microsoft Corporation, MIT license). The light themes take their window colors from its Light Modern theme. See `ThirdPartyNotices.txt`.
 - Dark Dimmed RDi uses colors from GitHub's Primer *dark dimmed* palette (© GitHub Inc., MIT license). See `ThirdPartyNotices.txt`.
 - Uses the grammars of [IBM i Languages](https://github.com/barrettotte/vscode-ibmi-languages) by Barrett Otte.
 - Not affiliated with or endorsed by IBM. *IBM i* and *Rational Developer for i* are trademarks of IBM.
@@ -151,13 +155,15 @@ Add `-Check` to only verify that the themes are up to date, without writing anyt
 
 ## Español
 
-Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Developer for i (RDi)**. Las capturas de arriba muestran el resultado con los fuentes de ejemplo de la carpeta `samples`: la primera con el tema Dark Dimmed RDi y las demás con Dark Modern RDi.
+Colorea los fuentes del IBM i en VS Code **como el editor de IBM Rational Developer for i (RDi)**. Las capturas de arriba muestran el resultado con los fuentes de ejemplo de la carpeta `samples`: la primera con el tema Dark Dimmed RDi y las demás con Dark Modern RDi. También hay dos temas claros con el editor oscuro, más parecidos a RDi.
 
 **Qué incluye**
 
-- **Dos temas de color** con los colores de RDi para los fuentes del IBM i:
+- **Cuatro temas de color** con los colores de RDi para los fuentes del IBM i:
   - **`Dark Modern RDi`**: el tema Dark Modern de VS Code con los colores vivos de RDi. El resto de lenguajes se ven igual que en Dark Modern.
   - **`Dark Dimmed RDi`**: fondo gris azulado (`#22272E`) y el mismo esquema de colores de RDi en tonos más suaves, basado en la paleta Dark Dimmed de GitHub. Cansa menos la vista en sesiones largas. El resto de lenguajes usan colores al estilo de GitHub Dark Dimmed.
+  - **`Light Modern RDi Dark`** y **`Light Modern RDi Dimmed`**: ventana clara con el editor oscuro, como en RDi. La barra lateral, las pestañas, los paneles y la barra de estado se ven como en el tema Light Modern de VS Code, y el editor como en Dark Modern RDi o en Dark Dimmed RDi, con los mismos colores para todos los lenguajes. La pestaña activa y el camino de migas siguen claros, y los bocadillos, la búsqueda y las sugerencias salen oscuros con texto claro, como el editor.
+- **Panel de Claude Code con los temas claros:** con Light Modern RDi Dark o Dimmed, el panel de Claude Code pintaría los bloques de código, los comandos y los cambios sobre el fondo oscuro del editor con texto oscuro. Mientras uno de esos temas está activo, la extensión añade unas líneas de CSS a la extensión Claude Code instalada para que su panel use bloques claros. Se vuelven a añadir tras cada actualización de Claude Code y se quitan con cualquier otro tema o al desinstalar esta extensión. Se aplica al recargar la ventana (la extensión lo ofrece). Se desactiva con `ibmiRdiColors.claudeCodeLightPanel`.
 - **Reglas de coloreado por columnas** que completan las gramáticas de *IBM i Languages*, para DDS (PF, LF, DSPF, PRTF), RPGLE/SQLRPGLE en free y en formato fijo, RPG III y CL.
 - Desactiva el coloreado de paréntesis por parejas en estos lenguajes, para que salgan del color de RDi.
 - **Cursor libre más allá del final de la línea**, como en RDi (opcional, desactivado de entrada).
@@ -175,10 +181,10 @@ VS Code no permite el cursor más allá del final, así que la línea se rellena
 
 **Requisitos:** la extensión [IBM i Languages](https://marketplace.visualstudio.com/items?itemName=barrettotte.ibmi-languages), que se instala sola como dependencia.
 
-**Cómo se usa:** instala la extensión, pulsa `Ctrl+K Ctrl+T` (o *Preferencias: Tema de color*) y elige **Dark Modern RDi** o **Dark Dimmed RDi**.
+**Cómo se usa:** instala la extensión, pulsa `Ctrl+K Ctrl+T` (o *Preferencias: Tema de color*) y elige **Dark Modern RDi** o **Dark Dimmed RDi**, o para tener la ventana clara **Light Modern RDi Dark** o **Light Modern RDi Dimmed**.
 
-**Limitaciones:** solo hay temas oscuros; el coloreado por columnas supone el formato estándar de cada especificación; el indicador EQ de las especificaciones C y las especificaciones I y P de RPGLE aún no se han comparado con RDi y llevan un color provisional.
+**Limitaciones:** con los temas claros, VS Code tiene un solo fondo de editor y también lo usan las vistas de otras extensiones que se abren como pestañas o que muestran contenido web (webviews); algunas suponen fondo claro con un tema claro y pueden salir con texto oscuro sobre el fondo oscuro, o con el texto claro del editor sobre fondo claro (depende de cada extensión, no del tema; para el panel de Claude Code la extensión aplica un arreglo); el coloreado por columnas supone el formato estándar de cada especificación; el indicador EQ de las especificaciones C y las especificaciones I y P de RPGLE aún no se han comparado con RDi y llevan un color provisional.
 
-**Cómo se generan los temas:** los ficheros `themes/*-rdi-color-theme.json` se generan, no se editan a mano. Las reglas están en `src/rdi-rules.json` y los colores de cada tema en `src/variants.json`; después de cambiarlos se regeneran con `powershell -ExecutionPolicy Bypass -File scripts/build-themes.ps1` (con `-Check` solo comprueba que estén al día).
+**Cómo se generan los temas:** los ficheros `themes/*-rdi-color-theme.json` se generan, no se editan a mano. Las reglas están en `src/rdi-rules.json` y los colores de cada tema en `src/variants.json` (los temas claros toman los colores de la ventana de Light Modern, copiado en `src/vscode-themes`, y los del editor de un tema oscuro); después de cambiarlos se regeneran con `powershell -ExecutionPolicy Bypass -File scripts/build-themes.ps1` (con `-Check` solo comprueba que estén al día).
 
 No está afiliado ni respaldado por IBM. *IBM i* y *Rational Developer for i* son marcas de IBM.
