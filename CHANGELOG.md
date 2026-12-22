@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Fixed: with the **Light Modern RDi** themes, the start screen of VS Code (the logo and shortcuts shown when no file is open) and the **Welcome** page had the dark editor background with dark text, and the cards of the Welcome page turned dark under the mouse. They are now light, as in Light Modern. The editor stays dark.
+
 ## 1.3.1
 
 - With the **Light Modern RDi** themes, the **pages of Code for IBM i** (Connection Settings, the login form, the job log...) are white, as in Light Modern, so the option names can be read. Before, they were drawn on the dark editor background with dark text. As with the Claude Code panel, the extension adds a few lines of CSS to the installed Code for IBM i, again after each Code for IBM i update, and takes them away with other themes or when it is uninstalled. Setting `ibmiRdiColors.codeForIbmiLightPages` (on by default).
