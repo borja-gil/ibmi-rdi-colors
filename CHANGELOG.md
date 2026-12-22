@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- With the **Light Modern RDi** themes, the **pages of Code for IBM i** (Connection Settings, the login form, the job log...) are white, as in Light Modern, so the option names can be read. Before, they were drawn on the dark editor background with dark text. As with the Claude Code panel, the extension adds a few lines of CSS to the installed Code for IBM i, again after each Code for IBM i update, and takes them away with other themes or when it is uninstalled. Setting `ibmiRdiColors.codeForIbmiLightPages` (on by default).
+
 ## 1.3.0
 
 - Two new **light** color themes with a dark editor, closer to how RDi looks: the VS Code window (side bar, tabs, panels, status bar) as in Light Modern, and the editor as in one of the dark RDi themes, with the RDi colors. **Light Modern RDi Dimmed** has the editor of Dark Dimmed RDi and **Light Modern RDi Dark** the editor of Dark Modern RDi. The active tab and the breadcrumbs stay light, and hovers, find and suggestions are drawn dark with light text. Views of other extensions that use the editor background (webviews) may need their own fix to read well.
